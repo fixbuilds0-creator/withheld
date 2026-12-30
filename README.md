@@ -45,6 +45,13 @@ npm ci
 npm test
 ```
 
+To confirm that this source is what is deployed (reads one public RPC, no key needed):
+
+```
+npm run compile
+npm run check:build
+```
+
 ## Limits
 
 - It covers one known wallet and one token. It cannot reveal an undisclosed wallet.

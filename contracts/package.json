@@ -13,7 +13,8 @@
     "phase0:limits": "hardhat --config hardhat.bsc.config.ts run scripts/fork-limits.ts --network bscFork",
     "phase0:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/phase0.ts --network bscTestnet",
     "deploy:fork": "hardhat --config hardhat.bsc.config.ts run scripts/deploy.ts --network bscFork",
-    "deploy:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/deploy.ts --network bscTestnet"
+    "deploy:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/deploy.ts --network bscTestnet",
+    "check:build": "node scripts/check-build.mjs"
   },
   "dependencies": {
     "@fhevm/solidity": "0.14.9",

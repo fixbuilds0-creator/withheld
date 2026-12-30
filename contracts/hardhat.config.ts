@@ -7,6 +7,8 @@ export default defineConfig({
   plugins: [hardhatEthers, hardhatMocha, fhevmPlugin],
   solidity: {
     version: "0.8.27",
+    // One compiler job per contract, so a clean build gives exactly the deployed bytecode, metadata included.
+    isolated: true,
     settings: { evmVersion: "cancun", optimizer: { enabled: true, runs: 800 } },
   },
 });
