@@ -1,0 +1,42 @@
+import "@fontsource-variable/newsreader/standard.css";
+import "@fontsource-variable/newsreader/standard-italic.css";
+import "@fontsource/courier-prime/400.css";
+import "@fontsource/courier-prime/700.css";
+import "./styles.css";
+import { Component, StrictMode, Suspense, lazy, useEffect, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { FORK } from "./check.ts";
+import { Home } from "./pages/Home.tsx";
+import { Limits } from "./pages/Limits.tsx";
+import { Verify } from "./pages/Verify.tsx";
+import { Link, useRoute } from "./router.tsx";
+import { Notice } from "./ui.tsx";
+
+// Wallet and decryption code loads only on the two pages that need it.
+const WalletPages = lazy(() => import("./pages/Wallet.tsx"));
+const queries = new QueryClient({ defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false, staleTime: 30_000 } } });
+
+class Guard extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? <main><Notice kind="warn" title="This page stopped working">Reload to try again. Nothing on chain has changed.</Notice></main> : this.props.children; }
+}
+const NAV = [["/verify", "Verify"], ["/holder", "Holder"], ["/examiner", "Examiner"], ["/limits", "Limits"]] as const;
+function App() {
+  const route = useRoute(); const [, page = "", matter] = route.split("/");
+  useEffect(() => { document.title = { "": "Withheld", verify: "Verify a matter | Withheld", holder: "Holder | Withheld", examiner: "Examiner | Withheld", limits: "Limits | Withheld" }[page] ?? "Withheld"; }, [page]);
+  return <>
+    <a className="skip" href="#content">Skip to content</a>
+    <p className="testnet">{FORK ? "SIMULATED: local fork. Nothing here is on testnet." : "BNB Smart Chain testnet. Test tokens only. Unaudited."}</p>
+    <header><Link to="/" className="mark" aria-label="Withheld, home">With<span>held</span></Link>
+      <nav aria-label="Main">{NAV.map(([to, label]) => <Link key={to} to={to} aria-current={`/${page}` === to ? "page" : undefined}>{label}</Link>)}</nav></header>
+    <main id="content" tabIndex={-1} key={page + (matter ?? "")}>
+      {page === "" ? <Home /> : page === "verify" ? <Verify matter={matter} /> : page === "limits" ? <Limits />
+        : page === "holder" || page === "examiner" ? <Suspense fallback={<p className="wait">Loading wallet tools</p>}><WalletPages role={page} matter={matter} /></Suspense>
+        : <><h1>Page not found</h1><p><Link to="/">Go to the start page</Link></p></>}
+    </main>
+    <footer><p>Not legal advice. <Link to="/limits">Who sees what, and what this cannot do</Link></p><p><a href="https://github.com/fixbuilds0-creator/withheld" target="_blank" rel="noreferrer">Source code</a></p></footer>
+  </>;
+}
+createRoot(document.getElementById("root")!).render(<StrictMode><Guard><QueryClientProvider client={queries}><App /></QueryClientProvider></Guard></StrictMode>);

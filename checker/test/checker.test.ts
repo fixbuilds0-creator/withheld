@@ -75,6 +75,14 @@ test("a range that fails once is retried, and an oversized range is split", asyn
   const source = c.source("strict", (q, found) => { if (q.toBlock - q.fromBlock >= 2_000) throw new Error("block range too large"); if (!failed) { failed = true; throw new Error("timeout"); } return found; });
   assert.equal((await run(c, { source })).verdict, "COMPLETE");
 });
+test("a rate-limited RPC is given time and is never asked for smaller pieces", async () => {
+  const c = good(); let calls = 0; const pauses: number[] = []; const sizes = new Set<number>();
+  const source = c.source("busy", (q, found) => { sizes.add(q.toBlock - q.fromBlock); if (++calls <= 3) throw new Error("Status: 429 Too Many Requests"); return found; });
+  const ev = await evidence(c, { source, range: 20_000, pause: async (ms) => { pauses.push(ms); } });
+  assert.equal(evaluate(ev).verdict, "COMPLETE"); assert.equal(sizes.size, 1); assert.ok(pauses.length >= 1 && pauses.every((p) => p >= 1_500));
+  const always = await evidence(c, { source: c.source("busy", () => { throw new Error("429"); }), range: 20_000 });
+  assert.equal(evaluate(always).verdict, "UNVERIFIED"); assert.equal(always.coverage.ranges.length, 1);
+});
 test("an RPC that is down everywhere stops early and is UNVERIFIED", async () => {
   const c = good(); let calls = 0; const source = c.source("down", () => { calls++; throw new Error("down"); });
   assert.equal((await run(c, { source, range: 1_000 })).verdict, "UNVERIFIED"); assert.ok(calls < 400);
@@ -109,6 +117,11 @@ test("an open matter is a progress view; a default is a failure, with or without
   assert.equal((await run(open)).verdict, "UNVERIFIED"); assert.equal((await run(open.default())).verdict, "INCOMPLETE");
   const f = await run(new Chain().transfer("t1", A, HOLDER, 100).default()); assert.equal(f.verdict, "INCOMPLETE"); assert.equal(f.transfers[0]!.status, "Missing");
   const c = new Chain(); c.status = "Cancelled"; assert.equal((await run(c)).verdict, "UNVERIFIED");
+});
+test("a proposed matter already reports the opening balance the holder must supply", async () => {
+  const c = new Chain(); c.status = "Proposed"; assert.equal((await evidence(c)).openingOnChain, ZERO);
+  c.before = handle("open"); const ev = await evidence(c); assert.equal(ev.openingOnChain, handle("open")); assert.equal(evaluate(ev).verdict, "UNVERIFIED");
+  c.archive = false; assert.equal((await evidence(c)).openingOnChain, null);
 });
 test("a registration count that differs from the logs is UNVERIFIED", async () => { const c = good(); c.registered = 4; assert.equal(result(await run(c), "coverage"), "unverified"); });
 

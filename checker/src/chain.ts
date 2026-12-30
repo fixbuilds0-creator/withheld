@@ -8,7 +8,7 @@ export const DEPLOYMENTS: Record<number, { factory: Hex; factoryBlock: number }>
   97: { factory: "0xD32bb3fcC46D2ff0b8F3b6fD6AAC8e2EF91Ac917", factoryBlock: 151482821 },
 };
 export const DEFAULT_RPC = "https://bsc-testnet-rpc.publicnode.com";
-export const SECOND_RPC = "https://97.rpc.thirdweb.com";
+export const SECOND_RPC = "https://bnb-testnet.api.onfinality.io/public";
 
 export const ABI = parseAbi([
   "event ConfidentialTransfer(address indexed from, address indexed to, bytes32 indexed amount)",

@@ -4,7 +4,7 @@
 
 Confidential tokens hide payment amounts. When a holder has to disclose records to an auditor, liquidator or opposing expert, the recipient cannot tell whether something relevant was held back. Withheld closes that gap for one known wallet and one token.
 
-**Status: in progress.** The contracts are deployed on BNB Smart Chain testnet and the checker works from the command line. The web app is not built yet. Unaudited, testnet only.
+**Status: in progress.** The contracts are deployed on BNB Smart Chain testnet, the checker works from the command line, and the web app runs locally. It is not hosted yet, and a full matter has not yet been completed in the browser with real wallets. Unaudited, testnet only.
 
 ## How it works
 
@@ -35,7 +35,26 @@ The transaction hashes and results are in [evidence/phase0](evidence/phase0/READ
 
 Source verification results are in [evidence/phase1](evidence/phase1/README.md).
 
-## Check a matter
+## Web app
+
+```
+cd web
+npm ci
+npm run dev
+```
+
+Open http://localhost:5178.
+
+| Page | What it does | Wallet |
+|---|---|---|
+| Verify | Checks a matter live in the browser, with the same code as the command line tool | No |
+| Holder | Shows what the examiner will learn, then guides the holder through access, registration, refusals and sealing | Yes |
+| Examiner | Proposes a matter, follows its progress, and opens the produced amounts | Yes |
+| Limits | Who sees what, and what this cannot do | No |
+
+It is a static site with no server and no API key. The browser talks to public RPC providers and Zama's relayer. Decrypted amounts stay in the tab's memory. What has been tested is in [evidence/phase3](evidence/phase3/README.md).
+
+## Check a matter from the command line
 
 Needs no wallet and no key. It reads the public logs from two RPC providers and asks Zama's relayer for the public result.
 
@@ -75,6 +94,10 @@ npm test
 cd ../checker
 npm ci
 npm test
+
+cd ../web
+npm ci
+npm test
 ```
 
 To confirm that this source is what is deployed (reads one public RPC, no key needed):
@@ -96,4 +119,4 @@ npm run check:build
 
 ## Licence
 
-[MIT](LICENSE). Dependencies keep their own licences: Zama's `@fhevm/*` and `@zama-fhe/sdk` packages are BSD-3-Clause-Clear, and OpenZeppelin's contracts, Hardhat, ethers and viem are MIT.
+[MIT](LICENSE). Dependencies keep their own licences: Zama's `@fhevm/*` and `@zama-fhe/sdk` packages are BSD-3-Clause-Clear, and OpenZeppelin's contracts, Hardhat, ethers, viem, wagmi and React are MIT. The Newsreader and Courier Prime fonts are under the SIL Open Font License, copied in [web/public/font-licences.txt](web/public/font-licences.txt).

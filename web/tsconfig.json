@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "es2023", "module": "esnext", "moduleResolution": "bundler", "lib": ["es2023", "dom", "dom.iterable"], "jsx": "react-jsx",
+    "strict": true, "skipLibCheck": true, "noEmit": true, "allowImportingTsExtensions": true, "erasableSyntaxOnly": true, "resolveJsonModule": true,
+    "types": ["node", "vite/client"],
+    "paths": { "@checker": ["../checker/src/index.ts"], "viem": ["./node_modules/viem"], "@fhevm/sdk/*": ["./node_modules/@fhevm/sdk/_types/*/index.d.ts"] }
+  },
+  "include": ["src", "test", "vite.config.ts"]
+}

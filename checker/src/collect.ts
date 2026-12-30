@@ -21,7 +21,7 @@ async function scan(source: Source, queries: Omit<LogQuery, "fromBlock" | "toBlo
   const pause = o.pause ?? ((ms) => new Promise<void>((r) => setTimeout(r, ms)));
   const ranges: RangeRecord[] = []; const logs = new Map<string, RawLog>();
   async function fetchRange(a: number, b: number): Promise<void> {
-    let error: unknown;
+    let error: unknown; let busy = false;
     for (let attempt = 0; attempt <= (o.retries ?? 2); attempt++) {
       try {
         const found = (await Promise.all(queries.map((q) => source.getLogs({ ...q, fromBlock: a, toBlock: b })))).flat();
@@ -31,11 +31,14 @@ async function scan(source: Source, queries: Omit<LogQuery, "fromBlock" | "toBlo
         return;
       } catch (e) {
         error = e;
+        // Asking a busy server for smaller pieces only adds to the load, so wait and never split.
+        if (/429|too many requests|rate.?limit/i.test(message(e))) { busy = true; if (attempt < (o.retries ?? 2)) await pause(1_500 * 2 ** attempt); continue; }
+        busy = false;
         if (/range|too many|exceed|limit.*block|block.*limit|response size/i.test(message(e)) && b - a >= 100) break;
         if (attempt < (o.retries ?? 2)) await pause(500 * 2 ** attempt);
       }
     }
-    if (b - a >= 100) { const mid = Math.floor((a + b) / 2); await fetchRange(a, mid); await fetchRange(mid + 1, b); return; }
+    if (!busy && b - a >= 100) { const mid = Math.floor((a + b) / 2); await fetchRange(a, mid); await fetchRange(mid + 1, b); return; }
     ranges.push({ from: a, to: b, ok: false, logs: 0, error: message(error) });
   }
   const size = o.range ?? 10_000;
@@ -69,7 +72,15 @@ export async function collect(o: CollectOptions): Promise<Evidence> {
   ev.terms = terms; ev.status = STATUS[Number(status)]!; ev.registeredCount = Number(count); ev.openingHandle = opening;
   const [symbol, decimals] = await Promise.all([source.read(terms.token, "symbol"), source.read(terms.token, "decimals")]);
   ev.token = { symbol: String(symbol), decimals: Number(decimals) };
-  if (ev.status === "Proposed" || ev.status === "Cancelled") return ev;
+  if (ev.status === "Cancelled") return ev;
+
+  // Balance handle just before the scope starts. Any transfer sets it, so zero proves there was none.
+  ev.openingOnChain = terms.fromBlock === 0 ? ZERO : null;
+  for (const s of terms.fromBlock === 0 ? [] : [source, o.second]) {
+    if (!s) continue;
+    try { ev.openingOnChain = (await s.read(terms.token, "confidentialBalanceOf", [terms.holder], terms.fromBlock - 1)) as Hex; break; } catch { /* try the next source */ }
+  }
+  if (ev.status === "Proposed") return ev; // the holder needs the opening balance above to accept
 
   // A sealed matter ends at its seal. Any other is read up to the latest block.
   const end = ev.status === "Sealed" ? Number(await get("sealedAtBlock")) : await source.blockNumber();
@@ -77,7 +88,7 @@ export async function collect(o: CollectOptions): Promise<Evidence> {
   const transferQueries = [[TRANSFER, wallet], [TRANSFER, null, wallet]].map((topics) => ({ address: terms.token, topics: topics as (Hex | null)[] }));
   const [main, second] = await Promise.all([
     scan(source, [...transferQueries, { address: matter, topics: [] }], terms.fromBlock, end, o),
-    o.second ? scan(o.second, transferQueries, terms.fromBlock, end, { ...o, range: Math.min(o.range ?? 1_000, 1_000) }) : undefined,
+    o.second ? scan(o.second, transferQueries, terms.fromBlock, end, o) : undefined,
   ]);
   ev.coverage.ranges = main.ranges;
 
@@ -106,12 +117,6 @@ export async function collect(o: CollectOptions): Promise<Evidence> {
   }
   ev.transfers = [...all.values()].map(toTransfer).sort(before);
 
-  // Balance handle just before the scope starts. Any transfer sets it, so zero proves there was none.
-  ev.openingOnChain = terms.fromBlock === 0 ? ZERO : null;
-  for (const s of terms.fromBlock === 0 ? [] : [source, o.second]) {
-    if (!s) continue;
-    try { ev.openingOnChain = (await s.read(terms.token, "confidentialBalanceOf", [terms.holder], terms.fromBlock - 1)) as Hex; break; } catch { /* try the next source */ }
-  }
   if (ev.status === "Sealed") {
     try {
       const [r, c] = (await Promise.all([get("reconciled"), get("responsiveCount")])) as [Hex, Hex];
