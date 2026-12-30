@@ -1,0 +1,135 @@
+{
+  "mode": "SIMULATED: local fork of chain 97",
+  "chainId": 97,
+  "ranAt": "2026-12-30T10:00:47.864Z",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "matter": "0x6670D1493Fdc41Cfd8b5b902DBB587224f41b8be",
+  "holder": "0x3AC0335a8202Ed21cc91AEF2E3d1fA41c49e3dE2",
+  "examiner": "0x41c92F9642c0D095b8Ea76A41BD3DF267cCED8e5",
+  "threshold": "10000000000",
+  "fromBlock": 151473365,
+  "termsHash": "0x0110aab460cfb5bf5094fd0720922c4ca19a7c7a70a898ccd07c2cc9d47aff0c",
+  "transfers": [
+    {
+      "handle": "0x2d740cb7e34402b49900c0f5d732224edc8cb55248ff00000000000000610500",
+      "direction": 0,
+      "hash": "0xb439fb204d839339e58812c3c542af42e76fde5e5f6edd7a60a9bb706151e752",
+      "logIndex": 14
+    },
+    {
+      "handle": "0x3474e5778caa93641f90636f714fecead9423e8a15ff00000000000000610500",
+      "direction": 1,
+      "hash": "0xa1a0108cd7e2f9266e229a3ba014bd1959c1e28df670fefc42cfc23daa84f3fc",
+      "logIndex": 15
+    },
+    {
+      "handle": "0x7c220041df3aaf28c497d54cf84387780f1f1a23fbff00000000000000610500",
+      "direction": 1,
+      "hash": "0xb484cbfc244dce1bade6fabb5e5e3d3774ea857d88ead368cf84d604d4416177",
+      "logIndex": 15
+    },
+    {
+      "handle": "0x7b9b63b5d0b1bef1ef30dcc1e47ceb4ed6830af973ff00000000000000610500",
+      "direction": 1,
+      "hash": "0x78260db9f7ecc9f8ae09a2d12e771397de33fb91be7964827b86a5b91d4f7c8e",
+      "logIndex": 14
+    },
+    {
+      "handle": "0xb1d978695490d30edc768d64a1c17fc99fff5349a3ff00000000000000610500",
+      "direction": 1,
+      "hash": "0x3572e7c3a53c1aec593439cbdc5a3a1fd8fa93c8f23e0a4748474c65b374acf9",
+      "logIndex": 14
+    }
+  ],
+  "steps": [
+    {
+      "step": "mint",
+      "hash": "0xbb15a5834a501ccd5f1fe3c3a042e1e1d4892b7db29892f15df37ec289228d29",
+      "block": 151473363,
+      "gas": "52587",
+      "seconds": 0.64
+    },
+    {
+      "step": "approve",
+      "hash": "0xf02000398b43944c31cbec46c18d2f604610b322b0bada1b6b5bd546dbb63e0c",
+      "block": 151473364,
+      "gas": "46904",
+      "seconds": 0.198
+    },
+    {
+      "step": "wrap",
+      "hash": "0xb439fb204d839339e58812c3c542af42e76fde5e5f6edd7a60a9bb706151e752",
+      "block": 151473365,
+      "gas": "374973",
+      "seconds": 5.689
+    },
+    {
+      "step": "transfer 1",
+      "hash": "0xa1a0108cd7e2f9266e229a3ba014bd1959c1e28df670fefc42cfc23daa84f3fc",
+      "block": 151473366,
+      "gas": "585451",
+      "seconds": 4.816
+    },
+    {
+      "step": "transfer 2",
+      "hash": "0xb484cbfc244dce1bade6fabb5e5e3d3774ea857d88ead368cf84d604d4416177",
+      "block": 151473367,
+      "gas": "585463",
+      "seconds": 2.464
+    },
+    {
+      "step": "transfer 3",
+      "hash": "0x78260db9f7ecc9f8ae09a2d12e771397de33fb91be7964827b86a5b91d4f7c8e",
+      "block": 151473368,
+      "gas": "560065",
+      "seconds": 2.274
+    },
+    {
+      "step": "transfer 4",
+      "hash": "0x3572e7c3a53c1aec593439cbdc5a3a1fd8fa93c8f23e0a4748474c65b374acf9",
+      "block": 151473369,
+      "gas": "560053",
+      "seconds": 2.487
+    },
+    {
+      "step": "deploy",
+      "hash": "0x027604c163d875968ff7177c38a9722e70e0b7dbccede7dd469c08f7801e04a1",
+      "block": 151473370,
+      "gas": "1334773",
+      "seconds": 0.153
+    },
+    {
+      "step": "accept",
+      "hash": "0x3bf9caa40fdc1ab0c9254cbc9f00f4992c8a94a4de717f40f7ff5bb0cad81320",
+      "block": 151473371,
+      "gas": "47467",
+      "seconds": 0.389
+    },
+    {
+      "step": "grant",
+      "hash": "0x1a518a4f59e281fdab8dd8b3c840e3934232727285460ee08f3425e5c455b581",
+      "block": 151473372,
+      "gas": "217822",
+      "seconds": 1.193
+    },
+    {
+      "step": "register",
+      "hash": "0xb225e590ca4d79f6a3f01488c70c66317fd1fc9e204ae777ad0907e2cf04f517",
+      "block": 151473373,
+      "gas": "1466634",
+      "seconds": 8.814
+    },
+    {
+      "step": "seal",
+      "hash": "0x273c224ba2c88438109551bbad976e74f3a9cdd0ec18d2a5efbe43a4d59d18bf",
+      "block": 151473374,
+      "gas": "320410",
+      "seconds": 1.268
+    }
+  ],
+  "timing": {
+    "encryptFourAmountsSeconds": 33.11
+  },
+  "totalGas": "6152602",
+  "gate": "NOT TESTED: decryption needs real testnet transactions"
+}

@@ -1,0 +1,9 @@
+{
+  "mode": "SIMULATED: local fork of chain 97",
+  "forkBlock": 151473300,
+  "ranAt": "2026-12-30T10:05:18.528Z",
+  "batch": 20,
+  "ok": true,
+  "gas": "4930618",
+  "gasPerItem": 246531
+}

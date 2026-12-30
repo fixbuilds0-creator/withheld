@@ -1,0 +1,60 @@
+# Withheld
+
+> Viewing keys show what someone chose to disclose. Withheld proves what they left out.
+
+Confidential tokens hide payment amounts. When a holder has to disclose records to an auditor, liquidator or opposing expert, the recipient cannot tell whether something relevant was held back. Withheld closes that gap for one known wallet and one token.
+
+**Status: in progress.** The contracts are deployed on BNB Smart Chain testnet. The checker and web app are not built yet. Unaudited, testnet only.
+
+## How it works
+
+1. The examiner proposes a matter: token, wallet, start block, threshold, deadline and a hash of the written terms.
+2. The holder accepts, then grants the matter contract access to each encrypted transfer amount.
+3. The contract computes `select(amount >= threshold, amount, 0)` on ciphertext. The examiner can decrypt that result, never the original.
+4. The holder seals the matter. The contract reads the closing balance from the token and tests, under encryption, that `opening + in = out + closing`.
+5. An independent checker compares every public transfer log with what was registered. *(Next to be built.)*
+
+Worked example with a threshold of 10,000, run on testnet with synthetic amounts:
+
+| Transfer | Real amount | Examiner sees |
+|---|---|---|
+| In | 50,000 | 50,000 |
+| Out 1 | 900 | 0 |
+| Out 2 | 12,000 | 12,000 |
+| Out 3 | 9,999 | 0 |
+| Out 4 | 10,000 | 10,000 |
+
+The transaction hashes and results are in [evidence/phase0](evidence/phase0/README.md).
+
+## Deployment (chain 97)
+
+| Contract | Address |
+|---|---|
+| MatterFactory | [`0xD32bb3fcC46D2ff0b8F3b6fD6AAC8e2EF91Ac917`](https://testnet.bscscan.com/address/0xD32bb3fcC46D2ff0b8F3b6fD6AAC8e2EF91Ac917) |
+| Token used | [`0xbD875FBC6048461f703691793049Da082CeF9e78`](https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78), Zama's cUSDCMock |
+
+Source verification results are in [evidence/phase1](evidence/phase1/README.md).
+
+## Run the tests
+
+Needs Node 22.23.4 or later. The tests use a local FHE simulator, so they need no wallet, key or network.
+
+```
+cd contracts
+npm ci
+npm test
+```
+
+## Limits
+
+- It covers one known wallet and one token. It cannot reveal an undisclosed wallet.
+- The contract cannot read event logs, so omissions that cancel out pass the balance check. Comparing the token's public logs with the registered transfers catches them.
+- A holder's grant is permanent. Only grant access to a matter that `MatterFactory.isMatter` recognises.
+- Repeated matters over the same wallet can narrow down a withheld amount.
+- Wrapping and unwrapping amounts are public.
+- It relies on Zama's coprocessors and key-management network.
+- It is not legal advice.
+
+## Licence
+
+[MIT](LICENSE). Dependencies keep their own licences: Zama's `@fhevm/*` and `@zama-fhe/sdk` packages are BSD-3-Clause-Clear, and OpenZeppelin's contracts, Hardhat, ethers and viem are MIT.

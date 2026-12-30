@@ -1,0 +1,23 @@
+{
+  "chainId": 97,
+  "tx": {
+    "factory": {
+      "hash": "0x104d8eacfddedadaa4fef1d9480c07d8108c10cbc97ca4bcbf84bdd9163030aa",
+      "block": 151482821,
+      "gas": "1912489"
+    },
+    "propose": {
+      "hash": "0xc55a54e39ca4efdd1ef71b9b13f3ae40927338d1e8801bbfafdf4a0d73c56cfe",
+      "block": 151482826,
+      "gas": "1489423"
+    },
+    "cancel": {
+      "hash": "0x1f70f4e396eb46d1836f3dd4cfc2a4a9c339b64651506aa24483935c929ac9ac",
+      "block": 151482830,
+      "gas": "44337"
+    }
+  },
+  "factory": "0xD32bb3fcC46D2ff0b8F3b6fD6AAC8e2EF91Ac917",
+  "factoryBlock": 151482821,
+  "checkMatter": "0xcD1F44A8B7928fF3eec837731a15Cc16FBaE6b69"
+}

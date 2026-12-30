@@ -1,0 +1,156 @@
+{
+  "mode": "chain 97, real transactions",
+  "chainId": 97,
+  "ranAt": "2026-12-30T10:57:29.599Z",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "matter": "0xaD0b54dE75bA09e44598D7bD8529C6D1b949963a",
+  "holder": "0x9C734b3147e664F30171358Ad9D1ea4AdE1009c1",
+  "examiner": "0xE1D8cd74389759ddCd67d13AA65977b0A7880B0C",
+  "threshold": "10000000000",
+  "fromBlock": 151481064,
+  "termsHash": "0x0110aab460cfb5bf5094fd0720922c4ca19a7c7a70a898ccd07c2cc9d47aff0c",
+  "transfers": [
+    {
+      "handle": "0xb33234b59eb3034b669c1cec876431ac32558b0782ff00000000000000610500",
+      "direction": 0,
+      "hash": "0xc5651c8fa18040e63104b2218cd856a76954f6c1232198cfb389a591637e4629",
+      "logIndex": 14
+    },
+    {
+      "handle": "0x7790ba9f2904eab6b2243c6107dcbc760a0a552c01ff00000000000000610500",
+      "direction": 1,
+      "hash": "0x55da943b464887109f9bed688a0cc0792451f09ff09ae8134b956a4cdbcef98a",
+      "logIndex": 16
+    },
+    {
+      "handle": "0x9f85d930aadcd535e05aec8048b8da4b3be73c6082ff00000000000000610500",
+      "direction": 1,
+      "hash": "0xccb18122f26c1e8dda70afa52d45226ceff811de70c735780d6d919620255604",
+      "logIndex": 15
+    },
+    {
+      "handle": "0x239e0fcad65a9e40e10fd4c6b149b3bad11158d809ff00000000000000610500",
+      "direction": 1,
+      "hash": "0xeacabfe4cf3144e8ec6ca1f5932d41e71aaced41e4d07d2908fca942529944ce",
+      "logIndex": 22
+    },
+    {
+      "handle": "0x59030ca99365381489a69171570d1873d1cd0fcdb0ff00000000000000610500",
+      "direction": 1,
+      "hash": "0x3b4ce885af90933d0151583bddec614e3b90b91bf53bd119fac9856f53557adc",
+      "logIndex": 19
+    }
+  ],
+  "steps": [
+    {
+      "step": "mint",
+      "hash": "0x887384533a8858749e70c19917950662e65853fcd4eefb7741b0480a74cdacf7",
+      "block": 151481057,
+      "gas": "52587",
+      "seconds": 2.255
+    },
+    {
+      "step": "approve",
+      "hash": "0x5a9963fa3afd51933a8be75d067a6748475b1ca5f212cec3cb2bef11bba49891",
+      "block": 151481061,
+      "gas": "46904",
+      "seconds": 1.942
+    },
+    {
+      "step": "wrap",
+      "hash": "0xc5651c8fa18040e63104b2218cd856a76954f6c1232198cfb389a591637e4629",
+      "block": 151481064,
+      "gas": "374973",
+      "seconds": 1.743
+    },
+    {
+      "step": "transfer 1",
+      "hash": "0x55da943b464887109f9bed688a0cc0792451f09ff09ae8134b956a4cdbcef98a",
+      "block": 151481141,
+      "gas": "585475",
+      "seconds": 1.089
+    },
+    {
+      "step": "transfer 2",
+      "hash": "0xccb18122f26c1e8dda70afa52d45226ceff811de70c735780d6d919620255604",
+      "block": 151481145,
+      "gas": "585487",
+      "seconds": 2.347
+    },
+    {
+      "step": "transfer 3",
+      "hash": "0xeacabfe4cf3144e8ec6ca1f5932d41e71aaced41e4d07d2908fca942529944ce",
+      "block": 151481149,
+      "gas": "560089",
+      "seconds": 1.661
+    },
+    {
+      "step": "transfer 4",
+      "hash": "0x3b4ce885af90933d0151583bddec614e3b90b91bf53bd119fac9856f53557adc",
+      "block": 151481160,
+      "gas": "560089",
+      "seconds": 5.042
+    },
+    {
+      "step": "deploy",
+      "hash": "0x29037282281d23bc0575ac5a9921cf3ee72d5765ea6989197376108f3c73e5d1",
+      "block": 151481164,
+      "gas": "1334773",
+      "seconds": 1.671
+    },
+    {
+      "step": "accept",
+      "hash": "0x7ce26441ddf0b2497ea55eddd7fbc0717bdd3044401187ec0c0b9c67c8866280",
+      "block": 151481168,
+      "gas": "47467",
+      "seconds": 1.721
+    },
+    {
+      "step": "grant",
+      "hash": "0x1cc8fc8dc87e4fde223437151c4286852e08067fd4314c6812c899a8d418534d",
+      "block": 151481172,
+      "gas": "217846",
+      "seconds": 1.9
+    },
+    {
+      "step": "register",
+      "hash": "0xda63f609b2b429eee70db72ef6cd1bea2d38004d527a88d31b36ca57d53c8c1a",
+      "block": 151481177,
+      "gas": "1466658",
+      "seconds": 1.97
+    },
+    {
+      "step": "seal",
+      "hash": "0xa6fc31bd4e9c11c0e4ae5064d55b78392d81e928d11d02cf57ad0a317234f2d0",
+      "block": 151481181,
+      "gas": "320410",
+      "seconds": 1.732
+    }
+  ],
+  "timing": {
+    "encryptFourAmountsSeconds": 33.633,
+    "publicDecryptionSeconds": 11.675,
+    "examinerDecryptionSeconds": 5.29
+  },
+  "totalGas": "6152758",
+  "publicResult": {
+    "reconciled": true,
+    "responsiveCount": "3",
+    "signaturesValid": true
+  },
+  "examinerSees": [
+    "50000",
+    "0",
+    "12000",
+    "0",
+    "10000"
+  ],
+  "examinerHasOriginal": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "gate": "PASS"
+}

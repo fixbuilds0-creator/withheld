@@ -1,0 +1,9 @@
+{
+  "mode": "SIMULATED: local fork of chain 97",
+  "forkBlock": 151473300,
+  "ranAt": "2026-12-30T10:05:28.070Z",
+  "batch": 35,
+  "ok": false,
+  "error": "VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xfc344870)",
+  "data": "0xfc344870"
+}

@@ -1,0 +1,4 @@
+SYNTHETIC TERMS - TEST DATA ONLY
+Matter: Example Trading Pty Ltd (in liquidation), an invented company.
+Rule: every cUSDCMock transfer of 10,000 or more to or from the holder's wallet is produced.
+Transfers below 10,000 are withheld and shown to the examiner as zero.
