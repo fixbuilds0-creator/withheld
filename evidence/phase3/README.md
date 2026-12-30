@@ -2,6 +2,20 @@
 
 Checked on 30 December 2026. All amounts are synthetic.
 
+## On testnet, a full matter in the browser with two wallets
+
+The project owner completed this run in Chrome with MetaMask, using the production build on their own computer. One account proposed the matter and the other accepted, registered five transfers and sealed.
+
+| Item | Result |
+|---|---|
+| Matter | [`0x1850dfdd75414fC185c39dfefe493e672c172294`](https://testnet.bscscan.com/address/0x1850dfdd75414fC185c39dfefe493e672c172294) |
+| Scope | Blocks 151481064 to 151491923, sealed in block 151491923 |
+| Examiner page after decrypting | `COMPLETE`. Produced: 50,000, 12,000 and 10,000. Two amounts shown as withheld. Taken from the owner's screenshot, which is not published |
+| Command line check afterwards | `COMPLETE`, and a second log provider returned the same transfers |
+| Findings hash | `0x0a720b89c99082be9aea028e4d4dac820eb224eb401216554a52da02418c7f22` |
+
+The public report is in [browser-matter](browser-matter/report.json).
+
 ## On testnet, with no wallet
 
 | Check | Result |
@@ -12,7 +26,7 @@ Checked on 30 December 2026. All amounts are synthetic.
 
 ## Simulated, on a local fork
 
-A stand-in wallet used the two demo addresses on a local copy of the chain. No real key was used, and **nothing here is on testnet**. The page shows a SIMULATED banner in this mode.
+A stand-in wallet used the two demo addresses on a local copy of the chain. No real key was used, and **nothing here is on testnet**. The page shows a SIMULATED banner in this mode. The simulated matter had the same address as the testnet matter above, because the factory's next address is predictable. They are different matters with different transfers registered.
 
 | Step | Result |
 |---|---|
@@ -31,11 +45,6 @@ A fork cannot decrypt, so the balance result was "not verified" there.
 |---|---|
 | Public result of the complete matter, through Zama's React SDK | Balanced, three transfers met the rule |
 | Permit signed by a throwaway key with no rights | Signed, then refused with "This wallet has no right to open one of these amounts" |
-
-## Not tested yet
-
-- A full matter in the browser with two real wallets.
-- Opening a private amount in the browser. The command line run in Phase 2 did this in Node.
 
 ## Repeat the rehearsal
 

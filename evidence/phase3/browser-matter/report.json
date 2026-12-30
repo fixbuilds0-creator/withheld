@@ -1,0 +1,207 @@
+{
+  "verdict": "COMPLETE",
+  "findings": {
+    "schema": 1,
+    "chainId": 97,
+    "matter": "0x1850dfdd75414fC185c39dfefe493e672c172294",
+    "factory": "0xD32bb3fcC46D2ff0b8F3b6fD6AAC8e2EF91Ac917",
+    "terms": {
+      "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+      "holder": "0x9C734b3147e664F30171358Ad9D1ea4AdE1009c1",
+      "examiner": "0xE1D8cd74389759ddCd67d13AA65977b0A7880B0C",
+      "threshold": "10000000000",
+      "fromBlock": 151481064,
+      "deadline": 1799842440,
+      "termsHash": "0x3231e25bc02f39f1e697fcac926e9c7cee2e1b063679fe0a9338b2df25007156"
+    },
+    "token": {
+      "symbol": "cUSDCMock",
+      "decimals": 6
+    },
+    "status": "Sealed",
+    "transfers": [
+      {
+        "n": 1,
+        "handle": "0xb33234b59eb3034b669c1cec876431ac32558b0782ff00000000000000610500",
+        "from": "0x0000000000000000000000000000000000000000",
+        "to": "0x9C734b3147e664F30171358Ad9D1ea4AdE1009c1",
+        "block": 151481064,
+        "logIndex": 14,
+        "txHash": "0xc5651c8fa18040e63104b2218cd856a76954f6c1232198cfb389a591637e4629",
+        "direction": "in",
+        "status": "Registered",
+        "registeredDirection": "in"
+      },
+      {
+        "n": 2,
+        "handle": "0x7790ba9f2904eab6b2243c6107dcbc760a0a552c01ff00000000000000610500",
+        "from": "0x9C734b3147e664F30171358Ad9D1ea4AdE1009c1",
+        "to": "0xB1D78Eb46A218C79D16D021C19c638c118239469",
+        "block": 151481141,
+        "logIndex": 16,
+        "txHash": "0x55da943b464887109f9bed688a0cc0792451f09ff09ae8134b956a4cdbcef98a",
+        "direction": "out",
+        "status": "Registered",
+        "registeredDirection": "out"
+      },
+      {
+        "n": 3,
+        "handle": "0x9f85d930aadcd535e05aec8048b8da4b3be73c6082ff00000000000000610500",
+        "from": "0x9C734b3147e664F30171358Ad9D1ea4AdE1009c1",
+        "to": "0x622f124BF257bce1B19180E8867E7F0f193c5961",
+        "block": 151481145,
+        "logIndex": 15,
+        "txHash": "0xccb18122f26c1e8dda70afa52d45226ceff811de70c735780d6d919620255604",
+        "direction": "out",
+        "status": "Registered",
+        "registeredDirection": "out"
+      },
+      {
+        "n": 4,
+        "handle": "0x239e0fcad65a9e40e10fd4c6b149b3bad11158d809ff00000000000000610500",
+        "from": "0x9C734b3147e664F30171358Ad9D1ea4AdE1009c1",
+        "to": "0xB1D78Eb46A218C79D16D021C19c638c118239469",
+        "block": 151481149,
+        "logIndex": 22,
+        "txHash": "0xeacabfe4cf3144e8ec6ca1f5932d41e71aaced41e4d07d2908fca942529944ce",
+        "direction": "out",
+        "status": "Registered",
+        "registeredDirection": "out"
+      },
+      {
+        "n": 5,
+        "handle": "0x59030ca99365381489a69171570d1873d1cd0fcdb0ff00000000000000610500",
+        "from": "0x9C734b3147e664F30171358Ad9D1ea4AdE1009c1",
+        "to": "0x622f124BF257bce1B19180E8867E7F0f193c5961",
+        "block": 151481160,
+        "logIndex": 19,
+        "txHash": "0x3b4ce885af90933d0151583bddec614e3b90b91bf53bd119fac9856f53557adc",
+        "direction": "out",
+        "status": "Registered",
+        "registeredDirection": "out"
+      }
+    ],
+    "unmatched": [],
+    "checks": [
+      {
+        "id": "factory",
+        "title": "Created by the Withheld factory",
+        "result": "pass",
+        "detail": "The factory lists this contract as a genuine matter."
+      },
+      {
+        "id": "sealed",
+        "title": "Sealed by the holder",
+        "result": "pass",
+        "detail": "Sealed in block 151491923."
+      },
+      {
+        "id": "coverage",
+        "title": "Every block in scope was read",
+        "result": "pass",
+        "detail": "Blocks 151481064 to 151491923 were read without a gap."
+      },
+      {
+        "id": "missing",
+        "title": "No in-scope transfer is missing",
+        "result": "pass",
+        "detail": "No in-scope transfer was found to be missing. 5 transfers compared."
+      },
+      {
+        "id": "refusals",
+        "title": "No transfer was refused",
+        "result": "pass",
+        "detail": "No refusals were recorded."
+      },
+      {
+        "id": "unexpected",
+        "title": "Every registered amount matches a transfer in scope",
+        "result": "pass",
+        "detail": "All registered and refused amounts were found in the token's logs."
+      },
+      {
+        "id": "duplicates",
+        "title": "Each transfer has its own amount",
+        "result": "pass",
+        "detail": "No encrypted amount appears in two transfers."
+      },
+      {
+        "id": "directions",
+        "title": "Directions match the logs",
+        "result": "pass",
+        "detail": "Every registered direction matches the sender and recipient in the log."
+      },
+      {
+        "id": "opening",
+        "title": "Opening balance is genuine",
+        "result": "pass",
+        "detail": "The wallet had never sent or received this token before the first block in scope."
+      },
+      {
+        "id": "reconciled",
+        "title": "Balances reconcile",
+        "result": "pass",
+        "detail": "Opening balance plus amounts in equals amounts out plus closing balance, tested under encryption. Signatures verified."
+      }
+    ],
+    "verdict": "COMPLETE",
+    "limitations": [
+      "Covers one known wallet and one token. It cannot reveal an undisclosed wallet.",
+      "The balance test alone does not catch omissions that cancel out. The comparison with the token's public transfer logs does.",
+      "Wrapping and unwrapping amounts are public, which can help someone infer other amounts.",
+      "Repeated matters over the same wallet can narrow a withheld amount.",
+      "Observers appointed by the token's owner may be able to decrypt amounts independently.",
+      "Relies on Zama's coprocessors and key-management network for correct computation and decryption, and on the RPC sources named in this report for the transfer logs.",
+      "Unaudited software on a test network. Not legal advice, and no claim about admissibility in any court."
+    ],
+    "scope": {
+      "fromBlock": 151481064,
+      "toBlock": 151491923,
+      "sealTx": "0x56d850b80b56cee675143b4699a6045b4acd060fada4f99a8d9ed551e21d903f",
+      "sealLogIndex": 9
+    },
+    "reconciled": true,
+    "responsiveCount": 3
+  },
+  "findingsHash": "0x0a720b89c99082be9aea028e4d4dac820eb224eb401216554a52da02418c7f22",
+  "run": {
+    "tool": "withheld-checker",
+    "version": "0.1.0",
+    "ranAt": "2026-12-30T12:20:26.850Z",
+    "source": "bsc-testnet-rpc.publicnode.com",
+    "ranges": [
+      {
+        "from": 151481064,
+        "to": 151491063,
+        "ok": true,
+        "logs": 5
+      },
+      {
+        "from": 151491064,
+        "to": 151491923,
+        "ok": true,
+        "logs": 7
+      }
+    ],
+    "crossCheck": {
+      "source": "bnb-testnet.api.onfinality.io",
+      "ranges": [
+        {
+          "from": 151481064,
+          "to": 151491063,
+          "ok": true,
+          "logs": 5
+        },
+        {
+          "from": 151491064,
+          "to": 151491923,
+          "ok": true,
+          "logs": 0
+        }
+      ],
+      "onlyInOne": [],
+      "state": "agrees"
+    }
+  },
+  "reportHash": "0x10f561a1e201c3a4c07325a1042b39a4cc55d2f5453cde440f169b02f253122e"
+}

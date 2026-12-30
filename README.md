@@ -4,7 +4,7 @@
 
 Confidential tokens hide payment amounts. When a holder has to disclose records to an auditor, liquidator or opposing expert, the recipient cannot tell whether something relevant was held back. Withheld closes that gap for one known wallet and one token.
 
-**Status: in progress.** The contracts are deployed on BNB Smart Chain testnet, the checker works from the command line, and the web app runs locally. It is not hosted yet, and a full matter has not yet been completed in the browser with real wallets. Unaudited, testnet only.
+**Status: in progress.** The contracts are deployed on BNB Smart Chain testnet, the checker works from the command line, and the web app runs locally. A full matter has been completed in the browser with two wallets on testnet. The app is not hosted yet. Unaudited, testnet only.
 
 ## How it works
 
