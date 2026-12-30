@@ -27,7 +27,7 @@ export function Home() {
       <Payments view={view} omit={omit} /></div>
 
     <section className="claim"><h2>Viewing keys show what someone chose to disclose. Withheld proves what they left out.</h2>
-      <p>When a wallet's owner has to hand records to a liquidator, auditor or opposing expert, the other side cannot tell whether something was held back. Withheld applies an agreed rule to every transfer while the amounts stay encrypted, then checks the result against the public chain.</p></section>
+      <p>In a dispute or an audit, one side hands over payment records and the other cannot tell whether something was held back. Opening every payment would settle it, but shows far more than was agreed. Withheld applies an agreed rule to every transfer while the amounts stay encrypted, then checks the result against the public chain.</p></section>
 
     <section><h2>One set of payments, three views</h2>
       <p className="measure">The agreed rule here is that transfers of 10,000 or more are produced. For anything smaller, the examiner learns only that it was below the line.</p>

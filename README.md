@@ -2,7 +2,7 @@
 
 > Viewing keys show what someone chose to disclose. Withheld proves what they left out.
 
-Confidential tokens hide payment amounts. When a holder has to disclose records to an auditor, liquidator or opposing expert, the recipient cannot tell whether something relevant was held back. Withheld closes that gap for one known wallet and one token.
+Confidential tokens hide payment amounts. When a holder has to disclose records to an opposing expert, auditor or liquidator, the recipient cannot tell whether something relevant was held back. Withheld closes that gap for one known wallet and one token.
 
 **[Open the live app](https://fixbuilds0-creator.github.io/withheld/)**, or go straight to [a matter with a payment left out](https://fixbuilds0-creator.github.io/withheld/verify/0x0014D15b70865d9fAB3f3406896c2538eDc1A5c3). Neither needs a wallet.
 
@@ -15,7 +15,9 @@ Confidential tokens hide payment amounts. When a holder has to disclose records 
 | [Architecture](docs/ARCHITECTURE.md) | The parts, a matter step by step, and how the verdict is reached |
 | [Path to mainnet](docs/MAINNET.md) | Audit, RPC, gas per transfer, fees and Zama's timetable |
 
-It is meant for liquidators, auditors and opposing experts who receive records, and for the companies and people who have to hand them over.
+It is meant for opposing experts, auditors and liquidators who receive records, and for the companies and people who have to hand them over.
+
+**Why not a viewing permission?** Zama's viewing permissions show the reader every amount for a token. That is the simpler choice when the reader is entitled to everything. Withheld is for when they are not: it shows what was agreed, and proves nothing in scope was skipped. [More on the difference](docs/CONFIDENTIALITY.md#compared-with-a-viewing-permission).
 
 ## How it works
 
@@ -68,6 +70,7 @@ Open http://localhost:5178.
 | Holder | Shows what the examiner will learn, then guides the holder through access, registration, refusals and sealing | Yes |
 | Examiner | Proposes a matter, follows its progress, and opens the produced amounts | Yes |
 | Limits | Who sees what, and what this cannot do | No |
+| Docs | The four documents above | No |
 
 It is a static site with no server and no API key. The browser talks to public RPC providers and Zama's relayer. Decrypted amounts stay in the tab's memory. What has been tested is in [evidence/phase3](evidence/phase3/README.md).
 
@@ -138,4 +141,4 @@ More detail is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Licence
 
-[MIT](LICENSE). Dependencies keep their own licences: Zama's `@fhevm/*` and `@zama-fhe/sdk` packages are BSD-3-Clause-Clear, and OpenZeppelin's contracts, Hardhat, ethers, viem, wagmi and React are MIT. The Host Grotesk font is under the SIL Open Font License, copied in [web/public/font-licences.txt](web/public/font-licences.txt).
+[MIT](LICENSE). Dependencies keep their own licences: Zama's `@fhevm/*` and `@zama-fhe/sdk` packages are BSD-3-Clause-Clear, and OpenZeppelin's contracts, Hardhat, ethers, viem, wagmi, React and marked are MIT. The Host Grotesk font is under the SIL Open Font License, copied in [web/public/font-licences.txt](web/public/font-licences.txt).
