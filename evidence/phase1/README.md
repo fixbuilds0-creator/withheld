@@ -9,7 +9,7 @@ Status on 30 December 2026: **deployed on chain 97. The factory is source-verifi
 | Transaction hashes | `contracts/deployments/97.json` |
 | Bytecode | A build from a clean clone is identical to the factory's code on chain (`npm run check:build`) |
 | Sourcify | Exact match for both contracts and for the three Phase 2 matters, `sourcify.json` |
-| BscScan | [Exact match for the factory](https://testnet.bscscan.com/address/0xD32bb3fcC46D2ff0b8F3b6fD6AAC8e2EF91Ac917#code). Its verified source includes `Matter.sol`. BscScan does not mark matters created by the factory as verified automatically, and none has been submitted there yet |
+| BscScan | [Exact match for the factory](https://testnet.bscscan.com/address/0xD32bb3fcC46D2ff0b8F3b6fD6AAC8e2EF91Ac917#code). Its verified source includes `Matter.sol`. The Phase 2 [complete matter](https://testnet.bscscan.com/address/0x12e220B01C808D94aD7d4dC4992d8E50D0fdB366#code) is also an exact match. BscScan shows the source for the omission matter as a "similar match" |
 | Tests | 23 pass on the local FHE simulator |
 
 `*.standard-input.json` is the compiler input for BscScan's "Standard-Json-Input" upload, solc 0.8.27+commit.40a35a09.
