@@ -19,3 +19,19 @@ Gas for one more transfer is the difference between the complete matter (five tr
 ```
 node evidence/phase4/mainnet-readiness.mjs
 ```
+
+## Final check from a clean clone
+
+Run on 31 December 2026 (Sydney time) at commit `0eb8ca1`, in a new clone with new installs, following the README.
+
+| Check | Result |
+|---|---|
+| Contract tests, on the local FHE simulator | 23 pass, 0 fail |
+| Checker tests, on a simulated chain | 29 pass, 0 fail |
+| Web tests, type check and production build | 11 pass, 0 fail. Type check and build succeed |
+| `npm run check:build` | The build is identical to the factory's code on chain 97 |
+| Complete matter, from the command line | `COMPLETE`, same findings hash as phase 2 |
+| Omission matter | `INCOMPLETE`, same findings hash as phase 2 |
+| Refusal matter | `INCOMPLETE`, same findings hash as phase 2 |
+| Second log provider | Agreed for all three |
+| Secret scan of the full history | No key, email address or token found. No 64-digit value in the history is the key to either demo wallet |
