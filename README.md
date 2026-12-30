@@ -4,7 +4,7 @@
 
 Confidential tokens hide payment amounts. When a holder has to disclose records to an auditor, liquidator or opposing expert, the recipient cannot tell whether something relevant was held back. Withheld closes that gap for one known wallet and one token.
 
-**Status: in progress.** The contracts are deployed on BNB Smart Chain testnet, the checker works from the command line, and the web app runs locally. A full matter has been completed in the browser with two wallets on testnet. The app is not hosted yet. Unaudited, testnet only.
+**Status: in progress.** The contracts are deployed on BNB Smart Chain testnet, the checker works from the command line, and the web app is live. A full matter has been completed in the browser with two wallets on testnet. Unaudited, testnet only.
 
 ## How it works
 
@@ -36,6 +36,12 @@ The transaction hashes and results are in [evidence/phase0](evidence/phase0/READ
 Source verification results are in [evidence/phase1](evidence/phase1/README.md).
 
 ## Web app
+
+**Live:** https://fixbuilds0-creator.github.io/withheld/
+
+[Check a matter with a payment left out](https://fixbuilds0-creator.github.io/withheld/verify/0x0014D15b70865d9fAB3f3406896c2538eDc1A5c3). No wallet needed.
+
+To run it on your own computer:
 
 ```
 cd web
