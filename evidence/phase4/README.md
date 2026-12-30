@@ -22,7 +22,7 @@ node evidence/phase4/mainnet-readiness.mjs
 
 ## Final check from a clean clone
 
-Run on 31 December 2026 (Sydney time) at commit `0eb8ca1`, in a new clone with new installs, following the README.
+Run on 30 December 2026 UTC at commit `0eb8ca1`, in a new clone with new installs, following the README.
 
 | Check | Result |
 |---|---|
