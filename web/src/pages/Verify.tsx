@@ -3,16 +3,17 @@ import { useQuery } from "@tanstack/react-query";
 import { buildReport, crossCheckText, renderHtml, type Hex } from "@checker";
 import { isAddress } from "viem";
 import { SOURCE_NAME, check } from "../check.ts";
-import { Link, go } from "../router.tsx";
-import { SAMPLES, recorded } from "../samples.ts";
-import { Checks, Copy, Detail, Elapsed, Notice, Ref, Stamp, Terms, Transfers, save } from "../ui.tsx";
+import { Panel, rowsOf } from "../brand.tsx";
+import { go } from "../router.tsx";
+import { recorded } from "../samples.ts";
+import { Checks, Copy, Detail, Elapsed, Notice, Ref, Samples, Stamp, Terms, Transfers, save } from "../ui.tsx";
 
 export function Verify({ matter }: { matter?: string }) {
   if (matter && isAddress(matter)) return <Result matter={matter} />;
-  return <><h1>Verify a matter</h1><p className="measure">Checks a matter against the public transfer logs, in this browser. You need no wallet and no account.</p>
+  return <><Panel tone="sky"><h1>Verify a matter</h1><p className="measure">Checks a matter against the public transfer logs, in this browser. You need no wallet and no account.</p>
     {matter && <Notice kind="warn">"{matter}" is not a valid address.</Notice>}
-    <Finder to="/verify" button="Verify" />
-    <h2>Try one from testnet</h2><ul className="plain">{SAMPLES.map((s) => <li key={s.title}><Link to={`/verify/${s.report.findings.matter}`}>{s.title}</Link>. {s.text}</li>)}</ul></>;
+    <Finder to="/verify" button="Verify" /></Panel>
+    <section><h2>Try one from testnet</h2><Samples /></section></>;
 }
 export function Finder({ to, button }: { to: string; button: string }) {
   const [v, set] = useState(""); const [bad, setBad] = useState(false);
@@ -36,7 +37,7 @@ function Result({ matter }: { matter: Hex }) {
     {q.isPending ? <Elapsed>Reading the public transfer logs and asking for the public result</Elapsed>
       : q.isError ? <Notice kind="warn" title="The check could not be completed">The log source or network did not respond, so there is no verdict. <button className="quiet" onClick={() => q.refetch()}>Try again</button></Notice>
       : f && report && <>
-        <Stamp verdict={f.verdict}>{f.checks.some((c) => c.result !== "pass") && <ul>{f.checks.filter((c) => c.result !== "pass").map((c) => <li key={c.id}><Detail c={c} /></li>)}</ul>}</Stamp>
+        <Stamp verdict={f.verdict} rows={rowsOf(f)}>{f.checks.some((c) => c.result !== "pass") && <ul>{f.checks.filter((c) => c.result !== "pass").map((c) => <li key={c.id}><Detail c={c} /></li>)}</ul>}</Stamp>
         <p className="fine">Checked live in this browser at {new Date(report.run.ranAt).toLocaleTimeString()}. {comparing ? "Comparing with a second log provider." : f.scope && crossCheckText(report)} <button className="quiet" onClick={() => q.refetch()} disabled={q.isFetching || comparing}>{q.isFetching ? "Checking" : "Check again"}</button></p>
         {fallback}
         {f.transfers.length > 0 && <section><h2>Transfers in scope</h2><Transfers f={f} caption={`${f.transfers.length} public transfers, compared with what was registered`} />

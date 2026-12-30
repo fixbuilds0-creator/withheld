@@ -6,23 +6,24 @@ import { keccak256, stringToBytes, type TransactionReceipt } from "viem";
 import { bscTestnet } from "viem/chains";
 import { useConnect, useConnection, useConnectors, useDisconnect, useSwitchChain, useWriteContract } from "wagmi";
 import { CHAIN_ID, FACTORY, check, client } from "../check.ts";
+import { Panel } from "../brand.tsx";
 import { Link } from "../router.tsx";
 import { Elapsed, Notice, Ref } from "../ui.tsx";
 import { plain } from "./errors.ts";
 import { ACL, ACL_ABI, FACTORY_ABI } from "./setup.ts";
 
-export function ConnectBar({ children }: { children: (account: Hex) => ReactNode }) {
+export function ConnectBar({ head, tone, slim, children }: { head: ReactNode; slim?: boolean; tone: "yellow" | "pink"; children: (account: Hex) => ReactNode }) {
   const { address, isConnected, chainId } = useConnection(); const connectors = useConnectors();
   const connect = useConnect(); const disconnect = useDisconnect(); const change = useSwitchChain();
   const error = connect.error ?? change.error;
   // Named wallets announce themselves. The generic entry is only useful when none does.
   const named = connectors.filter((c) => c.id !== "injected"); const list = named.length ? named : connectors;
   const present = named.length > 0 || typeof (globalThis as any).ethereum !== "undefined";
-  if (!isConnected || !address) return <section><h2>Connect a wallet</h2>
+  if (!isConnected || !address) return <Panel tone={tone}>{head}<h2>Connect a wallet</h2>
     {present ? <><p className="measure">Use a wallet that has only ever held test funds. Connecting shows this page your address and nothing else.</p><p className="actions">{list.map((c) => <button key={c.uid} disabled={connect.isPending} onClick={() => connect.mutate({ connector: c })}>{c.id === "injected" ? "Browser wallet" : c.name}</button>)}</p></>
       : <p className="measure">No wallet was found in this browser. Install a wallet extension such as MetaMask and reload. You do not need one to <Link to="/verify">verify a matter</Link>.</p>}
-    {error && <Notice kind="warn">{plain(error)}</Notice>}</section>;
-  return <><p className="account">Connected as <Ref kind="address" value={address} /> <button className="quiet" onClick={() => disconnect.mutate({})}>Disconnect</button></p>
+    {error && <Notice kind="warn">{plain(error)}</Notice>}</Panel>;
+  return <><Panel tone={tone} slim={slim}>{head}<p className="account">Connected as <Ref kind="address" value={address} /> <button className="quiet" onClick={() => disconnect.mutate({})}>Disconnect</button></p></Panel>
     {chainId !== CHAIN_ID ? <Notice kind="warn" title="Wrong network"><p>This page only works on BNB Smart Chain testnet.</p><button disabled={change.isPending} onClick={() => change.mutate({ chainId: bscTestnet.id })}>Switch network</button>{error && <p>{plain(error)}</p>}</Notice> : children(address)}</>;
 }
 

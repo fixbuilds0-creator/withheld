@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ABI, buildReport, combined, examinerView, renderHtml, type Hex } from "@checker";
 import { getAddress, isAddress, parseEventLogs, parseUnits } from "viem";
 import { FACTORY, SOURCE_NAME, client } from "../check.ts";
+import { rowsOf } from "../brand.tsx";
 import { Link, absolute, go } from "../router.tsx";
 import { Checks, Copy, Elapsed, Notice, Ref, Stamp, Terms, Transfers, save } from "../ui.tsx";
 import { FACTORY_ABI, MATTER_ABI, REGISTRY, REGISTRY_ABI } from "../wallet/setup.ts";
@@ -65,11 +66,11 @@ export function ExaminerMatter({ matter, account }: { matter: Hex; account: Hex 
   const link = absolute(`/holder/${matter}`) + (text && hashTerms(text) === terms.termsHash ? termsFragment(text) : ""); const act = (label: string, functionName: string) => tx.send(label, { address: matter, abi: MATTER_ABI, functionName });
   return <>{head}
     {ev.status === "Proposed" && <section><h2>Send this link to the holder</h2><p className="measure">The matter starts when the holder accepts. {link.includes("#") ? "The link includes the written terms." : "Paste the written terms below to include them in the link."}</p><p className="linkbox"><code>{link.length > 120 ? `${link.slice(0, 117)}\u2026` : link}</code> <Copy text={link}>Copy link</Copy></p><WrittenTerms hash={terms.termsHash} onMatch={setText} /></section>}
-    {!live && ev.status !== "Cancelled" && <Stamp verdict={combined(f, view)} />}{ev.status === "Cancelled" && <Notice title="Cancelled">You cancelled this matter before it was accepted.</Notice>}
+    {!live && ev.status !== "Cancelled" && <Stamp verdict={combined(f, view)} rows={rowsOf(f, view)} />}{ev.status === "Cancelled" && <Notice title="Cancelled">You cancelled this matter before it was accepted.</Notice>}
     {ev.status === "Open" && <Notice title="In progress">The holder has recorded {ev.registrations.length + ev.refusals.length} of {f.transfers.length} transfers. This page updates by itself.</Notice>}
     {f.transfers.length > 0 && <section><h2>Transfers in scope</h2>
       {closed.length > 0 && <p className="actions"><button disabled={opened.busy} onClick={() => opened.reveal(closed.map((r) => ({ handle: r.producedHandle, contract: matter })), [matter])}>Open the produced amounts</button></p>}{opened.status}
-      <Transfers f={f} examiner={view} caption={view ? "A black bar means the amount was below the threshold. You cannot see it." : "Amounts are encrypted until you open them"} /></section>}
+      <Transfers f={f} examiner={view} caption={view ? "Glass means the amount was below the threshold. You cannot see it." : "Amounts are encrypted until you open them"} /></section>}
     {!live && f.transfers.length > 0 && <section><h2>Checks</h2><Checks checks={[...f.checks, ...(view ? [view.check] : [])]} /></section>}
     <section><h2>Terms</h2><Terms f={f} /></section>
     <section><h2>Report</h2><p className="measure">{view ? "Your copy includes the produced amounts. Do not share it publicly." : "Open the produced amounts first if you want them in your copy."} The public version is on the <Link to={`/verify/${matter}`}>Verify page</Link>.</p>

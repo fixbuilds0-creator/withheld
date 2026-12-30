@@ -125,4 +125,4 @@ npm run check:build
 
 ## Licence
 
-[MIT](LICENSE). Dependencies keep their own licences: Zama's `@fhevm/*` and `@zama-fhe/sdk` packages are BSD-3-Clause-Clear, and OpenZeppelin's contracts, Hardhat, ethers, viem, wagmi and React are MIT. The Newsreader and Courier Prime fonts are under the SIL Open Font License, copied in [web/public/font-licences.txt](web/public/font-licences.txt).
+[MIT](LICENSE). Dependencies keep their own licences: Zama's `@fhevm/*` and `@zama-fhe/sdk` packages are BSD-3-Clause-Clear, and OpenZeppelin's contracts, Hardhat, ethers, viem, wagmi and React are MIT. The Host Grotesk font is under the SIL Open Font License, copied in [web/public/font-licences.txt](web/public/font-licences.txt).

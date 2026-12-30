@@ -1,7 +1,4 @@
-import "@fontsource-variable/newsreader/standard.css";
-import "@fontsource-variable/newsreader/standard-italic.css";
-import "@fontsource/courier-prime/400.css";
-import "@fontsource/courier-prime/700.css";
+import "@fontsource-variable/host-grotesk/wght.css";
 import "./styles.css";
 import { Component, StrictMode, Suspense, lazy, useEffect, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -10,6 +7,7 @@ import { FORK } from "./check.ts";
 import { Home } from "./pages/Home.tsx";
 import { Limits } from "./pages/Limits.tsx";
 import { Verify } from "./pages/Verify.tsx";
+import { Logo } from "./brand.tsx";
 import { Link, useRoute } from "./router.tsx";
 import { Notice } from "./ui.tsx";
 
@@ -29,8 +27,8 @@ function App() {
   return <>
     <a className="skip" href="#content">Skip to content</a>
     <p className="testnet">{FORK ? "SIMULATED: local fork. Nothing here is on testnet." : "BNB Smart Chain testnet. Test tokens only. Unaudited."}</p>
-    <header><Link to="/" className="mark" aria-label="Withheld, home">With<span>held</span></Link>
-      <nav aria-label="Main">{NAV.map(([to, label]) => <Link key={to} to={to} aria-current={`/${page}` === to ? "page" : undefined}>{label}</Link>)}</nav></header>
+    <header><Link to="/" className="mark" aria-label="Withheld, home"><Logo /></Link>
+      <nav aria-label="Main">{NAV.map(([to, label]) => <Link key={to} to={to} className={`n-${label}`} aria-current={`/${page}` === to ? "page" : undefined}>{label}</Link>)}</nav></header>
     <main id="content" tabIndex={-1} key={page + (matter ?? "")}>
       {page === "" ? <Home /> : page === "verify" ? <Verify matter={matter} /> : page === "limits" ? <Limits />
         : page === "holder" || page === "examiner" ? <Suspense fallback={<p className="wait">Loading wallet tools</p>}><WalletPages role={page} matter={matter} /></Suspense>
