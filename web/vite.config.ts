@@ -1,4 +1,5 @@
-import { copyFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
@@ -12,10 +13,18 @@ const checkerImports: Plugin = {
     if (importer?.replaceAll("\\", "/").includes("/checker/src/") && /^(viem|@fhevm\/sdk)(\/|$)/.test(source)) return this.resolve(source, here("src/main.tsx"), { ...options, skipSelf: true });
   },
 };
+/** GitHub Pages serves 404.html for any other address, but with a 404 status. Copies give the main pages a normal one. */
+const MATTERS = ["complete", "omission", "refusal"].map((m) => JSON.parse(readFileSync(here(`../evidence/phase2/${m}/report.json`), "utf8")).findings.matter as string);
+const staticPages: Plugin = {
+  name: "static-pages", apply: "build",
+  closeBundle() {
+    for (const page of ["404", "verify", "holder", "examiner", "limits", ...MATTERS.map((m) => `verify/${m}`)]) { const to = here(`dist/${page}.html`); mkdirSync(dirname(to), { recursive: true }); copyFileSync(here("dist/index.html"), to); }
+  },
+};
 export default defineConfig(({ mode }) => ({
   // Set BASE_PATH when hosting under a sub-folder, for example /withheld/ on GitHub Pages.
   base: process.env.BASE_PATH ?? "/",
-  plugins: [checkerImports, react(), { name: "spa-fallback", closeBundle: () => copyFileSync(here("dist/index.html"), here("dist/404.html")) }],
+  plugins: [checkerImports, react(), staticPages],
   // The page and the CLI share one checker.
   resolve: { alias: { "@checker": here("../checker/src/index.ts") }, dedupe: ["viem"] },
   server: { port: 5178, strictPort: true, fs: { allow: [here("..")] } },
