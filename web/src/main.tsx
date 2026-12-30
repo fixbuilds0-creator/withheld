@@ -34,7 +34,7 @@ function App() {
         : page === "holder" || page === "examiner" ? <Suspense fallback={<p className="wait">Loading wallet tools</p>}><WalletPages role={page} matter={matter} /></Suspense>
         : <><h1>Page not found</h1><p><Link to="/">Go to the start page</Link></p></>}
     </main>
-    <footer><p>Not legal advice. <Link to="/limits">Who sees what, and what this cannot do</Link></p><p><a href="https://github.com/fixbuilds0-creator/withheld" target="_blank" rel="noreferrer">Source code</a></p></footer>
+    <footer><p>Not legal advice. <Link to="/limits">Who sees what, and what this cannot do</Link></p><p><a href="https://github.com/fixbuilds0-creator/withheld" target="_blank" rel="noreferrer">Source code</a> <a href="https://github.com/fixbuilds0-creator/withheld/tree/main/docs" target="_blank" rel="noreferrer">Documentation</a></p></footer>
   </>;
 }
 createRoot(document.getElementById("root")!).render(<StrictMode><Guard><QueryClientProvider client={queries}><App /></QueryClientProvider></Guard></StrictMode>);

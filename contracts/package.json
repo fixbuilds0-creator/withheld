@@ -16,6 +16,8 @@
     "deploy:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/deploy.ts --network bscTestnet",
     "matters:fork": "hardhat --config hardhat.bsc.config.ts run scripts/matters.ts --network bscFork",
     "matters:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/matters.ts --network bscTestnet",
+    "demo:fork": "hardhat --config hardhat.bsc.config.ts run scripts/demo-transfers.ts --network bscFork",
+    "demo:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/demo-transfers.ts --network bscTestnet",
     "check:build": "node scripts/check-build.mjs"
   },
   "dependencies": {

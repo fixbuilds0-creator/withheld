@@ -4,7 +4,18 @@
 
 Confidential tokens hide payment amounts. When a holder has to disclose records to an auditor, liquidator or opposing expert, the recipient cannot tell whether something relevant was held back. Withheld closes that gap for one known wallet and one token.
 
-**Status: in progress.** The contracts are deployed on BNB Smart Chain testnet, the checker works from the command line, and the web app is live. A full matter has been completed in the browser with two wallets on testnet. Unaudited, testnet only.
+**[Open the live app](https://fixbuilds0-creator.github.io/withheld/)**, or go straight to [a matter with a payment left out](https://fixbuilds0-creator.github.io/withheld/verify/0x0014D15b70865d9fAB3f3406896c2538eDc1A5c3). Neither needs a wallet.
+
+**Status:** working on BNB Smart Chain testnet, from proposing a matter to checking it. Unaudited, and not for real data.
+
+| Document | What it covers |
+|---|---|
+| [Confidentiality](docs/CONFIDENTIALITY.md) | What stays encrypted, who can decrypt it, and what can still leak |
+| [Limitations](docs/LIMITATIONS.md) | What Withheld cannot do, with the test that shows why the log comparison is needed |
+| [Architecture](docs/ARCHITECTURE.md) | The parts, a matter step by step, and how the verdict is reached |
+| [Path to mainnet](docs/MAINNET.md) | Audit, RPC, gas per transfer, fees and Zama's timetable |
+
+It is meant for liquidators, auditors and opposing experts who receive records, and for the companies and people who have to hand them over.
 
 ## How it works
 
@@ -122,6 +133,8 @@ npm run check:build
 - Wrapping and unwrapping amounts are public.
 - It relies on Zama's coprocessors and key-management network.
 - It is not legal advice.
+
+More detail is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Licence
 

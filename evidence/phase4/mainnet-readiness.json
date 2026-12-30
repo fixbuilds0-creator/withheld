@@ -1,0 +1,32 @@
+{
+  "ranAt": "2026-12-30T13:07:53.237Z",
+  "chain56": {
+    "chainId": 56,
+    "gasPriceWei": "50000000",
+    "zamaCodeBytes": {
+      "acl": 170,
+      "coprocessor": 170,
+      "kmsVerifier": 170
+    },
+    "secondsPerBlock": 0.45,
+    "publicRpc": {
+      "host": "bsc-rpc.publicnode.com",
+      "head": 142373061,
+      "logsLast1000": "accepted",
+      "logs1000BlocksOneDayBack": "Archive requests require a personal token. Get one at: https://crypto.allnodes.com/publicnode",
+      "logs1000BlocksOneMonthBack": "Archive requests require a personal token. Get one at: https://crypto.allnodes.com/publicnode"
+    }
+  },
+  "chain97": {
+    "chainId": 97,
+    "gasPriceWei": "105000000"
+  },
+  "gas": {
+    "completeMatterFiveTransfers": 3507529,
+    "bnbAtChain56Price": "0.00017538",
+    "examiner": 1455223,
+    "holder": 2052306,
+    "oneMoreTransfer": 265894,
+    "oneMoreTransferBnb": "0.00001329"
+  }
+}
