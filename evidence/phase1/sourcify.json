@@ -14,5 +14,29 @@
     "runtimeMatch": "exact_match",
     "creationMatch": "exact_match",
     "verifiedAt": "2026-12-30T11:12:10Z"
+  },
+  {
+    "name": "Matter",
+    "address": "0x12e220B01C808D94aD7d4dC4992d8E50D0fdB366",
+    "match": "exact_match",
+    "runtimeMatch": "exact_match",
+    "creationMatch": "exact_match",
+    "verifiedAt": "2026-12-30T11:37:00Z"
+  },
+  {
+    "name": "Matter",
+    "address": "0x0014D15b70865d9fAB3f3406896c2538eDc1A5c3",
+    "match": "exact_match",
+    "runtimeMatch": "exact_match",
+    "creationMatch": "exact_match",
+    "verifiedAt": "2026-12-30T11:37:04Z"
+  },
+  {
+    "name": "Matter",
+    "address": "0xBCD0D2314D22F8D0482F08aFF841C09D5c10ea50",
+    "match": "exact_match",
+    "runtimeMatch": "exact_match",
+    "creationMatch": "exact_match",
+    "verifiedAt": "2026-12-30T11:37:08Z"
   }
 ]

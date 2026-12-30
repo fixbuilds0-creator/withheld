@@ -1,0 +1,126 @@
+{
+  "mode": "chain 97, real transactions",
+  "chainId": 97,
+  "factory": "0xD32bb3fcC46D2ff0b8F3b6fD6AAC8e2EF91Ac917",
+  "matters": {
+    "complete": {
+      "expected": "COMPLETE",
+      "tx": {
+        "create": {
+          "hash": "0xc413f7a69490099aaaa8a7a3493757b8931919e4a94d82c4f26b3c3e7202d35a",
+          "block": 151485813,
+          "gas": "1455223"
+        },
+        "accept": {
+          "hash": "0xed7f31e2e000c274ccf8b5ee9394615ba796de3d7c0ff6023c55645b94a49f36",
+          "block": 151485825,
+          "gas": "47467"
+        },
+        "grant": {
+          "hash": "0x40251081e90c85509ca41b93d52ca1094f7caf2a609a5708648625e8d0e61452",
+          "block": 151485828,
+          "gas": "217846"
+        },
+        "register": {
+          "hash": "0xdf266a8a96c0cd93ddbab6329a18f2b3014297e15b431beca1a6afe46887588d",
+          "block": 151485840,
+          "gas": "1466587"
+        },
+        "seal": {
+          "hash": "0x60f808382270f007b4ef64731e0d44885e0bfdcf66fbe58190c92f8f4b088906",
+          "block": 151485844,
+          "gas": "320406"
+        }
+      },
+      "address": "0x12e220B01C808D94aD7d4dC4992d8E50D0fdB366",
+      "verdict": "COMPLETE",
+      "notPassed": [],
+      "findingsHash": "0x9756ad8ee303448c42188bff64e81c16d7f2cc9b27964b58b058ded787fcb3c6"
+    },
+    "omission": {
+      "expected": "INCOMPLETE",
+      "tx": {
+        "create": {
+          "hash": "0x96b4bb89a9ff9009db5b015fc51648ee855646bb94e3fa86dce21eab5b91352e",
+          "block": 151485850,
+          "gas": "1455223"
+        },
+        "accept": {
+          "hash": "0x940dbf968d033fb77549c879fcf90fbe5cb665da8ad194345296b1400816bd10",
+          "block": 151485858,
+          "gas": "47467"
+        },
+        "grant": {
+          "hash": "0xb32eb7e8bbd51c82cdd3c9d4a7ea490aa429aef2ab3bf711b8093ac27580e66f",
+          "block": 151485864,
+          "gas": "186668"
+        },
+        "register": {
+          "hash": "0x0dff048f2b947e268f5f7fb13c17bf06ae73d027a4b0801a6bd2aaa5d3489d08",
+          "block": 151485870,
+          "gas": "1231871"
+        },
+        "seal": {
+          "hash": "0x7706fd0bc07af795c3114a3d5d58242dbea3a9c7197a099db2a81d3f6a2f2901",
+          "block": 151485875,
+          "gas": "320410"
+        }
+      },
+      "address": "0x0014D15b70865d9fAB3f3406896c2538eDc1A5c3",
+      "verdict": "INCOMPLETE",
+      "notPassed": [
+        "missing:fail",
+        "reconciled:fail"
+      ],
+      "findingsHash": "0xd588e0f6aef04c3b78de63a391879e2f3d80ce1bc386b8719e0d82985b383b87"
+    },
+    "refusal": {
+      "expected": "INCOMPLETE",
+      "tx": {
+        "create": {
+          "hash": "0xb833ce302c9777736a66972522e677819aad993c828f94f2de16aeeab96eac92",
+          "block": 151485879,
+          "gas": "1455223"
+        },
+        "accept": {
+          "hash": "0x5245d47212914c22161d0dabff4beefc56419267be27765966936cb2e448f36a",
+          "block": 151485883,
+          "gas": "47467"
+        },
+        "grant": {
+          "hash": "0x2ed6f3d94ba3a7c81d11e526929b587cd31d6af0ddeea6166429f0ebf6896410",
+          "block": 151485896,
+          "gas": "186728"
+        },
+        "register": {
+          "hash": "0xc8faba38333120d435c3029cc7a4f39ac73f6446d16949e839ddeea5e322e1b6",
+          "block": 151485899,
+          "gas": "1231871"
+        },
+        "refuse": {
+          "hash": "0x77a683ca8785c87ebea09d35ed3be4cf20d7e7de3b9093c72fa4ee3b07cc6077",
+          "block": 151485912,
+          "gas": "52073"
+        },
+        "seal": {
+          "hash": "0xc41540dfc32c99d39069a7f85c13b36dd70e01f61d2390566ca7cb70e9b4dc9f",
+          "block": 151485915,
+          "gas": "320410"
+        }
+      },
+      "address": "0xBCD0D2314D22F8D0482F08aFF841C09D5c10ea50",
+      "verdict": "INCOMPLETE",
+      "notPassed": [
+        "refusals:fail",
+        "reconciled:fail"
+      ],
+      "findingsHash": "0xb1cf216d226659b68d4740b60f938a4ca09bda4d770e070318756105f637d9ab"
+    }
+  },
+  "gas": {
+    "examiner": "4365669",
+    "holder": "5677271"
+  },
+  "ranAt": "2026-12-30T11:34:21.715Z",
+  "result": "PASS"
+}

@@ -45,6 +45,16 @@ npm ci
 npm run withheld -- verify <matter address> --out report
 ```
 
+Three matters on testnet to try. They cover the same five synthetic transfers:
+
+| Matter | Verdict |
+|---|---|
+| `0x12e220B01C808D94aD7d4dC4992d8E50D0fdB366` | `COMPLETE` |
+| `0x0014D15b70865d9fAB3f3406896c2538eDc1A5c3` | `INCOMPLETE`: one payment was left out, and the checker names it |
+| `0xBCD0D2314D22F8D0482F08aFF841C09D5c10ea50` | `INCOMPLETE`: the holder refused one payment |
+
+Results and hashes are in [evidence/phase2](evidence/phase2/README.md).
+
 | Verdict | Exit code | Meaning |
 |---|---|---|
 | `COMPLETE` | 0 | Every check passed |
