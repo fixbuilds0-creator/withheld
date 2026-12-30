@@ -14,6 +14,8 @@
     "phase0:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/phase0.ts --network bscTestnet",
     "deploy:fork": "hardhat --config hardhat.bsc.config.ts run scripts/deploy.ts --network bscFork",
     "deploy:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/deploy.ts --network bscTestnet",
+    "matters:fork": "hardhat --config hardhat.bsc.config.ts run scripts/matters.ts --network bscFork",
+    "matters:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/matters.ts --network bscTestnet",
     "check:build": "node scripts/check-build.mjs"
   },
   "dependencies": {

@@ -4,7 +4,7 @@
 
 Confidential tokens hide payment amounts. When a holder has to disclose records to an auditor, liquidator or opposing expert, the recipient cannot tell whether something relevant was held back. Withheld closes that gap for one known wallet and one token.
 
-**Status: in progress.** The contracts are deployed on BNB Smart Chain testnet. The checker and web app are not built yet. Unaudited, testnet only.
+**Status: in progress.** The contracts are deployed on BNB Smart Chain testnet and the checker works from the command line. The web app is not built yet. Unaudited, testnet only.
 
 ## How it works
 
@@ -12,7 +12,7 @@ Confidential tokens hide payment amounts. When a holder has to disclose records 
 2. The holder accepts, then grants the matter contract access to each encrypted transfer amount.
 3. The contract computes `select(amount >= threshold, amount, 0)` on ciphertext. The examiner can decrypt that result, never the original.
 4. The holder seals the matter. The contract reads the closing balance from the token and tests, under encryption, that `opening + in = out + closing`.
-5. An independent checker compares every public transfer log with what was registered. *(Next to be built.)*
+5. An independent checker compares every public transfer log with what was registered.
 
 Worked example with a threshold of 10,000, run on testnet with synthetic amounts:
 
@@ -35,12 +35,34 @@ The transaction hashes and results are in [evidence/phase0](evidence/phase0/READ
 
 Source verification results are in [evidence/phase1](evidence/phase1/README.md).
 
+## Check a matter
+
+Needs no wallet and no key. It reads the public logs from two RPC providers and asks Zama's relayer for the public result.
+
+```
+cd checker
+npm ci
+npm run withheld -- verify <matter address> --out report
+```
+
+| Verdict | Exit code | Meaning |
+|---|---|---|
+| `COMPLETE` | 0 | Every check passed |
+| `INCOMPLETE` | 1 | At least one failure was proven, and each is listed |
+| `UNVERIFIED` | 2 | Something could not be checked, and it says what |
+
+It writes `report.json` and a printable `report.html`. The findings hash leaves out the run time and RPC sources, so two reviewers can compare it. `npm run withheld -- check report/report.json` shows whether a saved report was altered. An examiner can add their decrypted amounts with `--amounts`; they stay on their computer and out of the findings hash.
+
 ## Run the tests
 
-Needs Node 22.23.4 or later. The tests use a local FHE simulator, so they need no wallet, key or network.
+Needs Node 22.23.4 or later. The contract tests use a local FHE simulator and the checker tests a simulated chain, so they need no wallet, key or network.
 
 ```
 cd contracts
+npm ci
+npm test
+
+cd ../checker
 npm ci
 npm test
 ```

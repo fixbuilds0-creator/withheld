@@ -1,0 +1,128 @@
+{
+  "mode": "SIMULATED: local fork of chain 97",
+  "chainId": 97,
+  "factory": "0xD32bb3fcC46D2ff0b8F3b6fD6AAC8e2EF91Ac917",
+  "matters": {
+    "complete": {
+      "expected": "COMPLETE",
+      "tx": {
+        "create": {
+          "hash": "0x9c5e0caa7f009b33c0ccfbc4a0286e2c5bd8c0d4dcbe85d3b2143238ce351260",
+          "block": 151485324,
+          "gas": "1455223"
+        },
+        "accept": {
+          "hash": "0x1ddc0ee94bcddb4daf13bc0f91554942f5cd6ce19da48785f186032ae08cb697",
+          "block": 151485325,
+          "gas": "47467"
+        },
+        "grant": {
+          "hash": "0xce362f68df39c8697896914456c5c5ee0a9fe7e12707c8ff555a95269adb4cb0",
+          "block": 151485326,
+          "gas": "217846"
+        },
+        "register": {
+          "hash": "0x83bcb8bb59370a3180cd28e35de9ff293f72422f4a0d7cf39af978080af7ba04",
+          "block": 151485327,
+          "gas": "1466587"
+        },
+        "seal": {
+          "hash": "0xc2810209756aa373e5f51f90d7aa689e3c437847544653d60e8e770d39de2231",
+          "block": 151485328,
+          "gas": "320410"
+        }
+      },
+      "address": "0x12e220B01C808D94aD7d4dC4992d8E50D0fdB366",
+      "verdict": "UNVERIFIED",
+      "notPassed": [
+        "reconciled:unverified"
+      ],
+      "findingsHash": "0xedbb18fd50482bd39a86cb6511e1feef3fb684ffbe634cfe01ed4f51204a7f89"
+    },
+    "omission": {
+      "expected": "INCOMPLETE",
+      "tx": {
+        "create": {
+          "hash": "0xecd77d4160bbe631b012168d28c0c6a32702231fa650738baca15e84658c1704",
+          "block": 151485329,
+          "gas": "1455223"
+        },
+        "accept": {
+          "hash": "0xdd5c49a1d6a70fa01c154fc14f261457bda0d48c2d848915108a5c7ef7960ccb",
+          "block": 151485330,
+          "gas": "47467"
+        },
+        "grant": {
+          "hash": "0xfe968d77de2f74c78f242d7979bf4e9b3fb4155f4b6a4729b2a039d22781e6fb",
+          "block": 151485331,
+          "gas": "186668"
+        },
+        "register": {
+          "hash": "0xcf1fe5862433ca54a93c54bfe40bde671c1ea32d19a75a5f84fc26c9c224706d",
+          "block": 151485332,
+          "gas": "1231871"
+        },
+        "seal": {
+          "hash": "0xeb11ff070d0f2ac36f100a5821d342a7572bfd76b8f90d7ced1aacc6509d88f1",
+          "block": 151485333,
+          "gas": "320410"
+        }
+      },
+      "address": "0x0014D15b70865d9fAB3f3406896c2538eDc1A5c3",
+      "verdict": "INCOMPLETE",
+      "notPassed": [
+        "missing:fail",
+        "reconciled:unverified"
+      ],
+      "findingsHash": "0xdf0e66a2a85cc9edd9a229a8517a4242d7aa9c79814f322deb973d219481343b"
+    },
+    "refusal": {
+      "expected": "INCOMPLETE",
+      "tx": {
+        "create": {
+          "hash": "0x15b75049c89cf0d55f735ec11cd5034ceb6e44027be404dc83b1dfbecb209f35",
+          "block": 151485334,
+          "gas": "1455223"
+        },
+        "accept": {
+          "hash": "0xceb98de41517cb7ea597f2871225f892b9dcff73690a0233750e1c1c4d31f0ff",
+          "block": 151485335,
+          "gas": "47467"
+        },
+        "grant": {
+          "hash": "0x7f1ffa9b227ed03bf50bdb6c14f8f966ea3b1d978432463088c95f5dbd79a02d",
+          "block": 151485336,
+          "gas": "186728"
+        },
+        "register": {
+          "hash": "0xf4035fb81e9e0897b2e4b92f64f2ed457dbb1f8bafd3945bd3e2fc69ee75a22b",
+          "block": 151485337,
+          "gas": "1231871"
+        },
+        "refuse": {
+          "hash": "0x1f845d36c73f86e9fcf71cdb5c8ad7b143ac63c3241a0e7ad6498790dc6372e9",
+          "block": 151485338,
+          "gas": "52073"
+        },
+        "seal": {
+          "hash": "0xee61622f3290747824c139a30a2bb055e5199ade18a282c5d224d25914506d27",
+          "block": 151485339,
+          "gas": "320410"
+        }
+      },
+      "address": "0xBCD0D2314D22F8D0482F08aFF841C09D5c10ea50",
+      "verdict": "INCOMPLETE",
+      "notPassed": [
+        "refusals:fail",
+        "reconciled:unverified"
+      ],
+      "findingsHash": "0x264e08ceeb80ee5b5b144260dac23679cf0ad79b6d51e2e6e746ec4b81847c84"
+    }
+  },
+  "gas": {
+    "examiner": "4365669",
+    "holder": "5677275"
+  },
+  "ranAt": "2026-12-30T11:30:11.064Z",
+  "result": "Rehearsal passed. The balance test and decryption were NOT tested."
+}

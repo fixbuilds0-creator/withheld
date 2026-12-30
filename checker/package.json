@@ -1,0 +1,25 @@
+{
+  "name": "@withheld/checker",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "bin": { "withheld": "dist/cli.js" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test --no-warnings \"test/*.test.ts\"",
+    "withheld": "node --no-warnings src/cli.ts"
+  },
+  "dependencies": {
+    "@fhevm/sdk": "0.14.10",
+    "viem": "2.58.16"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
