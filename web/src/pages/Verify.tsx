@@ -37,12 +37,13 @@ function Result({ matter }: { matter: Hex }) {
     {q.isPending ? <Elapsed>Reading the public transfer logs and asking for the public result</Elapsed>
       : q.isError ? <Notice kind="warn" title="The check could not be completed">The log source or network did not respond, so there is no verdict. <button className="quiet" onClick={() => q.refetch()}>Try again</button></Notice>
       : f && report && <>
-        <Stamp verdict={f.verdict} rows={rowsOf(f)}>{f.checks.some((c) => c.result !== "pass") && <ul>{f.checks.filter((c) => c.result !== "pass").map((c) => <li key={c.id}><Detail c={c} /></li>)}</ul>}</Stamp>
+        <Stamp verdict={f.verdict} f={f} rows={rowsOf(f)}>{f.checks.some((c) => c.result !== "pass") && <ul>{f.checks.filter((c) => c.result !== "pass").map((c) => <li key={c.id}><Detail c={c} /></li>)}</ul>}</Stamp>
         <p className="fine">Checked live in this browser at {new Date(report.run.ranAt).toLocaleTimeString()}. {comparing ? "Comparing with a second log provider." : f.scope && crossCheckText(report)} <button className="quiet" onClick={() => q.refetch()} disabled={q.isFetching || comparing}>{q.isFetching ? "Checking" : "Check again"}</button></p>
         {fallback}
         {f.transfers.length > 0 && <section><h2>Transfers in scope</h2><Transfers f={f} caption={`${f.transfers.length} public transfers, compared with what was registered`} />
-          <p className="fine">"Registered" means submitted to the rule. The public cannot tell whether a registered amount was produced or withheld.</p></section>}
+          <p className="fine">"Registered" means submitted to the rule. The public cannot tell {(f.terms?.ask ?? "amounts") === "amounts" ? "whether a registered amount was produced or withheld" : "what the answer was"}.</p></section>}
         <section><h2>Checks</h2><Checks checks={f.checks} /></section>
+        {f.terms?.ask && f.terms.ask !== "amounts" && f.status === "Sealed" && <Notice title="The answer is not public">This matter asks a yes or no question. Only the examiner and the holder can open the answer. Anyone can check that it was worked out from the whole record.</Notice>}
         {f.terms && f.token && <section><h2>Terms</h2><Terms f={f} /></section>}
         <section><h2>Check it yourself</h2><p className="measure">Two people checking the same sealed matter should get the same findings hash.</p>
           <p className="hash"><span>Findings hash</span> <code>{report.findingsHash}</code> <Copy text={report.findingsHash} /></p>

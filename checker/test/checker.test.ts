@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { DEPLOYMENTS, buildReport, checkReport, collect, crossCheckText, evaluate, examinerView, formatAmount, hostOf, renderHtml, type CollectOptions, type Findings } from "../src/index.ts";
-import { Chain, FACTORY, HOLDER, MATTER, ZERO, addr, good, handle } from "./chain.ts";
+import { Chain, FACTORY, HOLDER, MATTER, ZERO, addr, good, handle, NEWER } from "./chain.ts";
 
 const A = addr("a"), B = addr("b");
-const evidence = (c: Chain, o: Partial<CollectOptions> = {}) => collect({ matter: MATTER, factory: FACTORY, source: c.source(), decrypt: c.decrypt, pause: async () => {}, ...o });
+const evidence = (c: Chain, o: Partial<CollectOptions> = {}) => collect({ matter: MATTER, factory: NEWER, version1: FACTORY, source: c.source(), decrypt: c.decrypt, pause: async () => {}, ...o });
 const run = async (c: Chain, o: Partial<CollectOptions> = {}) => evaluate(await evidence(c, o));
 const result = (f: Findings, id: string) => f.checks.find((c) => c.id === id)?.result;
 const bad = (f: Findings) => f.checks.filter((c) => c.result !== "pass").map((c) => `${c.id}:${c.result}`);
@@ -127,14 +127,14 @@ test("a registration count that differs from the logs is UNVERIFIED", async () =
 
 test("examiner amounts: produced, withheld, and a count that disagrees", async () => {
   const f = await run(good()); const amounts = { [handle("t1")]: "1000", [handle("t2")]: "0", [handle("t3")]: "0" };
-  const x = examinerView(f, amounts); assert.deepEqual(x.rows.map((r) => r.status), ["Produced", "Withheld", "Withheld"]); assert.equal(x.check.result, "pass");
-  assert.equal(examinerView(f, { ...amounts, [handle("t2")]: "1001" }).check.result, "fail");
-  assert.equal(examinerView(f, { ...amounts, [handle("t1")]: "999" }).check.result, "fail"); // below the threshold cannot be produced
-  assert.equal(examinerView(f, { [handle("t1")]: "1000" }).check.result, "unverified");
+  const x = examinerView(f, { amounts }); assert.deepEqual(x.rows.map((r) => r.status), ["Produced", "Withheld", "Withheld"]); assert.equal(x.check.result, "pass");
+  assert.equal(examinerView(f, { amounts: { ...amounts, [handle("t2")]: "1001" } }).check.result, "fail");
+  assert.equal(examinerView(f, { amounts: { ...amounts, [handle("t1")]: "999" } }).check.result, "fail"); // below the threshold cannot be produced
+  assert.equal(examinerView(f, { amounts: { [handle("t1")]: "1000" } }).check.result, "unverified");
 });
 test("the public report holds no amounts and never says produced or withheld", async () => {
   const ev = await evidence(good()); const f = evaluate(ev); const amounts = { [handle("t1")]: "123456789012", [handle("t2")]: "0", [handle("t3")]: "0" };
-  const pub = renderHtml(buildReport(f, ev, "s")); const priv = buildReport(f, ev, "s", examinerView(f, amounts));
+  const pub = renderHtml(buildReport(f, ev, "s")); const priv = buildReport(f, ev, "s", examinerView(f, { amounts }));
   assert.ok(!/>(Produced|Withheld)</.test(pub)); assert.match(pub, /Registered/); assert.match(renderHtml(priv), /123,456\.789012 cTEST/);
   assert.equal(priv.findingsHash, buildReport(f, ev, "s").findingsHash); assert.ok(!JSON.stringify(priv.findings).includes("123456789012"));
 });
@@ -154,5 +154,5 @@ test("amounts format correctly up to the largest uint64", () => {
 });
 test("RPC keys never reach a report", () => { assert.equal(hostOf("https://user:pw@rpc.example/v2/SECRET?key=1"), "rpc.example"); });
 test("the built-in factory address matches the deployment record", { skip: !existsSync("../contracts/deployments/97.json") }, () => {
-  assert.ok(readFileSync("../contracts/deployments/97.json", "utf8").includes(DEPLOYMENTS[97]!.factory));
+  assert.ok(readFileSync("../contracts/deployments/97.json", "utf8").includes(DEPLOYMENTS[97]!.factory)); assert.ok(readFileSync("../contracts/deployments/97-v1.json", "utf8").includes(DEPLOYMENTS[97]!.version1));
 });

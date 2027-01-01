@@ -13,6 +13,7 @@ export const Logo = () => <svg className="logo" viewBox={`0 -33 ${MARK.width} 36
   <use href="#wm" clipPath="url(#wm-clear)" />{RIBS.map((x, i) => { const m = x + RIB / 2; return <g key={i} clipPath={`url(#wm-${i})`}><use href="#wm" transform={`translate(${m}) scale(${1 / SQUEEZE} 1) translate(${-m})`} /></g>; })}</svg>;
 
 export type Row = { state: "glass" | "shown" | "missing" | "refused"; amount?: string };
+/** Questions show no amounts, so every registered transfer stays behind glass. */
 export const rowsOf = (f: Findings, view?: ExaminerView): Row[] => f.transfers.map((t) => {
   const e = view?.rows[t.n - 1]; const s = e && e.status !== "Unknown" ? e.status : t.status;
   return s === "Missing" ? { state: "missing" } : s === "Refused" ? { state: "refused" } : s === "Produced" ? { state: "shown", amount: formatAmount(String(e!.amount), f.token?.decimals ?? 0) } : { state: "glass" };

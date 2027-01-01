@@ -3,7 +3,7 @@ name: Publish web app
 on:
   push:
     branches: [main]
-    paths: ["web/**", "checker/src/**", "docs/**", "evidence/phase2/**", ".github/workflows/pages.yml"]
+    paths: ["web/**", "checker/src/**", "docs/**", "evidence/phase2/**", "evidence/phase5/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read

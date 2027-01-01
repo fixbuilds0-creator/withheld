@@ -14,3 +14,15 @@ test("each document becomes a page, with links and tables converted", () => {
 });
 test("the diagram keeps every arrow", () => { const html = arrows(/```mermaid\r?\n([\s\S]*?)```/.exec(read("architecture"))![1]!); assert.equal(html.match(/<li>/g)!.length, 9); assert.match(html, /Checker<\/strong> <span>gives<\/span> <strong>COMPLETE/); });
 test("code in a document cannot become markup", () => { assert.match(render("# T\n\n```ts\n<img src=x>\n```\n", "/").html, /&lt;img src=x&gt;/); });
+test("published tables and the Features page match the recorded testnet matters", () => {
+  const at = "../evidence/phase5"; const json = (f: string) => JSON.parse(readFileSync(`${at}/${f}`, "utf8")); const table = readFileSync(`${at}/README.md`, "utf8"); const readme = readFileSync("../README.md", "utf8"); const page = readFileSync("src/pages/Features.tsx", "utf8");
+  const whole = (v: string) => (BigInt(v) / 1_000_000n).toLocaleString("en-US");
+  for (const id of ["split", "omission", "refusal", "paid-to", "paid-out", "balance"]) {
+    const r = json(`${id}/report.json`), { matter, terms } = r.findings; const row = table.split("\n").find((l) => l.includes(`](${id}/report.json)`))!;
+    assert.ok(row.includes(matter) && row.includes(`\`${r.verdict}\``), id); assert.ok(table.includes(`| ${id} | \`${r.findingsHash}\` |`), id); assert.ok(readme.includes(`| \`${matter}\` | \`${r.verdict}\``), id);
+    if (!["omission", "refusal"].includes(id)) assert.ok(row.includes(whole(terms.threshold)), id);
+    const { answer } = json(`${id}/opened.json`); if (answer !== undefined) assert.match(row, answer ? /\| Yes \|/ : /\| No \|/);
+  }
+  const q = (id: string) => new RegExp(`${whole(json(`${id}/report.json`).findings.terms.threshold)} or more\\?" a="${json(`${id}/opened.json`).answer ? "Yes" : "No"}"`);
+  assert.match(page, q("paid-to")); assert.match(page, q("paid-out")); assert.ok(page.includes(`a="${whole(Object.values<string>(json("split/opened.json").totals)[0]!)}"`));
+});

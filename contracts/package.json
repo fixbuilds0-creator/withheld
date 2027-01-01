@@ -1,7 +1,7 @@
 {
   "name": "withheld-contracts",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "engines": {
     "node": ">=22.23.4"
@@ -12,10 +12,9 @@
     "phase0:fork": "hardhat --config hardhat.bsc.config.ts run scripts/phase0.ts --network bscFork",
     "phase0:limits": "hardhat --config hardhat.bsc.config.ts run scripts/fork-limits.ts --network bscFork",
     "phase0:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/phase0.ts --network bscTestnet",
-    "deploy:fork": "hardhat --config hardhat.bsc.config.ts run scripts/deploy.ts --network bscFork",
-    "deploy:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/deploy.ts --network bscTestnet",
-    "matters:fork": "hardhat --config hardhat.bsc.config.ts run scripts/matters.ts --network bscFork",
-    "matters:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/matters.ts --network bscTestnet",
+    "limits:fork": "hardhat --config hardhat.bsc.config.ts run scripts/fork-limits-v2.ts --network bscFork",
+    "v2:fork": "hardhat --config hardhat.bsc.config.ts run scripts/v2.ts --network bscFork",
+    "v2:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/v2.ts --network bscTestnet",
     "demo:fork": "hardhat --config hardhat.bsc.config.ts run scripts/demo-transfers.ts --network bscFork",
     "demo:testnet": "hardhat --config hardhat.bsc.config.ts run scripts/demo-transfers.ts --network bscTestnet",
     "check:build": "node scripts/check-build.mjs"

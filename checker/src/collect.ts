@@ -1,23 +1,28 @@
 import { decodeEventLog, encodeEventTopics, getAddress, pad } from "viem";
-import { ABI } from "./chain.ts";
-import type { CrossCheck, Evidence, Hex, LogQuery, MatterStatus, Position, PublicDecrypt, RangeRecord, RawLog, Registration, Refusal, Source, Terms, Transfer } from "./types.ts";
+import { ABI, MATTER_EVENTS } from "./chain.ts";
+import type { Ask, CrossCheck, Evidence, Hex, LogQuery, MatterStatus, Position, PublicDecrypt, RangeRecord, RawLog, Registration, Refusal, Source, Terms, Transfer } from "./types.ts";
 
 const STATUS: MatterStatus[] = ["Proposed", "Open", "Sealed", "Defaulted", "Cancelled"];
 const DIRECTION = ["in", "out", "self"] as const;
+const ASK: Ask[] = ["amounts", "paid out", "paid to", "balance"];
 const ZERO = `0x${"0".repeat(64)}` as Hex;
 const TRANSFER = encodeEventTopics({ abi: ABI, eventName: "ConfidentialTransfer" })[0] as Hex;
 const message = (e: unknown) => String((e as any)?.shortMessage ?? (e as any)?.message ?? e).split("\n")[0]!.replace(/https?:\/\/\S+/g, "[url]").slice(0, 160);
 const before = (a: Position, b: Position) => a.block - b.block || a.logIndex - b.logIndex;
 const key = (l: RawLog) => `${l.blockNumber}:${l.logIndex}:${l.transactionHash}`.toLowerCase();
 
-export interface CollectOptions {
-  matter: Hex; factory: Hex; source: Source; second?: Source; decrypt: PublicDecrypt;
+export interface ScanOptions {
   /** Largest block range to ask for. It is halved automatically when an RPC refuses it. */
   range?: number; retries?: number; pause?: (ms: number) => Promise<void>; onProgress?: (text: string) => void;
 }
+export interface CollectOptions extends ScanOptions {
+  matter: Hex; factory: Hex; source: Source; second?: Source; decrypt: PublicDecrypt;
+  /** The factory for version 1 matters, asked only when the current one does not know this matter. */
+  version1?: Hex;
+}
 
 /** Fetches every range or records that it failed. Nothing is skipped silently. */
-async function scan(source: Source, queries: Omit<LogQuery, "fromBlock" | "toBlock">[], from: number, to: number, o: CollectOptions) {
+async function scan(source: Source, queries: Omit<LogQuery, "fromBlock" | "toBlock">[], from: number, to: number, o: ScanOptions) {
   const pause = o.pause ?? ((ms) => new Promise<void>((r) => setTimeout(r, ms)));
   const ranges: RangeRecord[] = []; const logs = new Map<string, RawLog>();
   async function fetchRange(a: number, b: number): Promise<void> {
@@ -55,24 +60,41 @@ const toTransfer = (l: RawLog): Transfer => {
   return { handle: args.amount, from: getAddress(args.from), to: getAddress(args.to), block: l.blockNumber, logIndex: l.logIndex, txHash: l.transactionHash };
 };
 
+const transferQueriesFor = (token: Hex, holder: Hex) => [[TRANSFER, pad(holder)], [TRANSFER, null, pad(holder)]].map((topics) => ({ address: token, topics: topics as (Hex | null)[] }));
+/** Every transfer of one wallet in a block range, in order. Throws if any part could not be read. */
+export async function transfersOf(o: ScanOptions & { source: Source; token: Hex; holder: Hex; from: number; to: number }): Promise<Transfer[]> {
+  const { ranges, logs } = await scan(o.source, transferQueriesFor(o.token, o.holder), o.from, o.to, o);
+  if (ranges.some((r) => !r.ok)) throw new Error("Some blocks could not be read.");
+  return logs.map(toTransfer).sort(before);
+}
+
 export async function collect(o: CollectOptions): Promise<Evidence> {
   const { source } = o; const matter = getAddress(o.matter); const factory = getAddress(o.factory);
   const chainId = await source.chainId();
   const ev: Evidence = {
-    chainId, matter, factory, recognised: false, transfers: [], registrations: [], refusals: [], registeredCount: 0,
+    chainId, matter, factory, recognised: false, version: 2, transfers: [], registrations: [], refusals: [], registeredCount: 0,
     coverage: { ranges: [], crossCheck: { state: "not done", ranges: [], onlyInOne: [] } },
   };
   ev.recognised = (await source.read(factory, "isMatter", [matter])) === true;
+  if (!ev.recognised && o.version1 && (await source.read(o.version1, "isMatter", [matter])) === true) Object.assign(ev, { recognised: true, version: 1, factory: getAddress(o.version1) });
   if (!ev.recognised) return ev; // Nothing an unknown contract says about itself can be trusted.
 
   const get = (name: string) => source.read(matter, name);
   const [token, holder, examiner, threshold, fromBlock, deadline, termsHash, status, count, opening] = (await Promise.all(
     ["token", "holder", "examiner", "threshold", "fromBlock", "deadline", "termsHash", "status", "registeredCount", "openingBalance"].map(get))) as any[];
   const terms: Terms = { token: getAddress(token), holder: getAddress(holder), examiner: getAddress(examiner), threshold: String(threshold), fromBlock: Number(fromBlock), deadline: Number(deadline), termsHash };
+  if (ev.version === 2) {
+    const [ask, subject] = (await Promise.all([get("ask"), get("subject")])) as [number, Hex];
+    terms.ask = ASK[Number(ask)]!; if (terms.ask === "paid to") terms.subject = getAddress(subject);
+  }
   ev.terms = terms; ev.status = STATUS[Number(status)]!; ev.registeredCount = Number(count); ev.openingHandle = opening;
   const [symbol, decimals] = await Promise.all([source.read(terms.token, "symbol"), source.read(terms.token, "decimals")]);
   ev.token = { symbol: String(symbol), decimals: Number(decimals) };
   if (ev.status === "Cancelled") return ev;
+  if (terms.ask === "balance") { // one reading at the seal, made by the contract itself, so there is no list of transfers to compare
+    ev.openingOnChain = ZERO; if (ev.status === "Sealed") ev.toBlock = Number(await get("sealedAtBlock"));
+    return ev;
+  }
 
   // Balance handle just before the scope starts. Any transfer sets it, so zero proves there was none.
   ev.openingOnChain = terms.fromBlock === 0 ? ZERO : null;
@@ -84,8 +106,7 @@ export async function collect(o: CollectOptions): Promise<Evidence> {
 
   // A sealed matter ends at its seal. Any other is read up to the latest block.
   const end = ev.status === "Sealed" ? Number(await get("sealedAtBlock")) : await source.blockNumber();
-  const wallet = pad(terms.holder);
-  const transferQueries = [[TRANSFER, wallet], [TRANSFER, null, wallet]].map((topics) => ({ address: terms.token, topics: topics as (Hex | null)[] }));
+  const transferQueries = transferQueriesFor(terms.token, terms.holder);
   const [main, second] = await Promise.all([
     scan(source, [...transferQueries, { address: matter, topics: [] }], terms.fromBlock, end, o),
     o.second ? scan(o.second, transferQueries, terms.fromBlock, end, o) : undefined,
@@ -95,10 +116,10 @@ export async function collect(o: CollectOptions): Promise<Evidence> {
   let stop: Position = { block: end, logIndex: Number.MAX_SAFE_INTEGER };
   const own = main.logs.filter((l) => getAddress(l.address) === matter).sort((a, b) => a.blockNumber - b.blockNumber || a.logIndex - b.logIndex);
   for (const l of own) {
-    const { eventName, args } = decodeEventLog({ abi: ABI, data: l.data, topics: l.topics as any }) as any;
+    const { eventName, args } = decodeEventLog({ abi: ev.version === 2 ? MATTER_EVENTS : ABI, data: l.data, topics: l.topics as any }) as any;
     const at = { block: l.blockNumber, logIndex: l.logIndex };
-    if (eventName === "Registered") ev.registrations.push({ handle: args.handle, producedHandle: args.producedHandle, direction: DIRECTION[args.direction as 0]! } satisfies Registration);
-    if (eventName === "Refused") ev.refusals.push({ handle: args.handle, reason: args.reason } satisfies Refusal);
+    if (eventName === "Registered") ev.registrations.push({ handle: args.handle, producedHandle: args.producedHandle, direction: DIRECTION[args.direction as 0]!, ...(args.counterparty ? { counterparty: args.counterparty } : {}) } satisfies Registration);
+    if (eventName === "Refused") ev.refusals.push({ handle: args.handle, ...(ev.version === 2 ? { reasonHash: args.reasonHash } : { reason: args.reason }) } satisfies Refusal);
     if (eventName === "SealedMatter") { ev.seal = { ...at, txHash: l.transactionHash }; stop = at; }
     if (eventName === "DefaultedMatter") stop = at;
   }
@@ -119,7 +140,7 @@ export async function collect(o: CollectOptions): Promise<Evidence> {
 
   if (ev.status === "Sealed") {
     try {
-      const [r, c] = (await Promise.all([get("reconciled"), get("responsiveCount")])) as [Hex, Hex];
+      const [r, c] = (await Promise.all([get("reconciled"), ev.version === 1 ? get("responsiveCount") : undefined])) as [Hex, Hex | undefined];
       ev.publicResult = await o.decrypt(r, c);
     } catch (e) { ev.publicResult = { error: message(e) }; }
   }

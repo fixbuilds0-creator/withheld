@@ -21,14 +21,17 @@ test("an earlier balance is granted before accepting, and an unknown one stops",
   assert.deepEqual(holderPlan(ev, new Set([h(50)]), CLOSING, {}), { step: "accept", opening: h(50) });
   assert.equal(holderPlan({ ...ev, openingOnChain: null }, new Set(), CLOSING, {}).step, "unknown-opening");
 });
-test("34 transfers are granted together, then registered 20 and 14 at a time", () => {
+test("34 transfers are granted together, then registered 15, 15 and 4 at a time", () => {
   let p = holderPlan(matter(34, 0), new Set(), CLOSING, {}); assert.ok(p.step === "grant" && p.handles.length === 35);
-  p = holderPlan(matter(34, 0), all(34), CLOSING, {}); assert.ok(p.step === "register" && p.items.length === 20 && p.done === 0 && p.total === 34);
-  p = holderPlan(matter(34, 20), all(34), CLOSING, {}); assert.ok(p.step === "register" && p.items.length === 14 && p.done === 20 && p.total === 34);
+  p = holderPlan(matter(34, 0), all(34), CLOSING, {}); assert.ok(p.step === "register" && p.items.length === 15 && p.done === 0 && p.total === 34);
+  p = holderPlan(matter(34, 30), all(34), CLOSING, {}); assert.ok(p.step === "register" && p.items.length === 4 && p.done === 30 && p.total === 34);
   assert.deepEqual(holderPlan(matter(34, 34), all(34), CLOSING, {}), { step: "seal", leftOut: [] });
 });
 test("a refresh half way through granting only asks for what is left", () => { const p = holderPlan(matter(5, 0), new Set([h(0), h(1)]), CLOSING, {}); assert.ok(p.step === "grant" && p.handles.join() === [h(2), h(3), h(4), CLOSING].join()); });
-test("directions come from the log", () => { const p = holderPlan(matter(2, 0), all(2), CLOSING, {}); assert.ok(p.step === "register" && p.items.map((i) => i.direction).join() === "0,1"); });
+test("directions and the other side come from the log", () => { const p = holderPlan(matter(2, 0), all(2), CLOSING, {}); assert.ok(p.step === "register" && p.items.map((i) => i.direction).join() === "0,1" && p.items.every((i) => i.counterparty === OTHER)); });
+test("a balance matter needs access to the balance and nothing else, then a seal", () => {
+  const ev = matter(0, 0); assert.deepEqual(holderPlan(ev, new Set(), CLOSING, {}), { step: "grant", handles: [CLOSING], left: 1 }); assert.deepEqual(holderPlan(ev, new Set([CLOSING.toLowerCase()]), CLOSING, {}), { step: "seal", leftOut: [] });
+});
 test("a transfer that arrives before sealing sends the holder back to grant it and the new balance", () => {
   const p = holderPlan(matter(6, 5), all(5), h(1000), {}); assert.ok(p.step === "grant" && p.handles.join() === [h(5), h(1000)].join());
 });

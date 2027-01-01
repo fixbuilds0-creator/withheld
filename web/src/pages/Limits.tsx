@@ -5,9 +5,10 @@ import { Link } from "../router.tsx";
 const doc = (id: string, text: string) => <Link to={`/docs/${id}`}>{text}</Link>;
 
 const WHO: [string, string, string, string][] = [
-  ["Addresses, times and number of transfers", "Yes", "Yes", "Yes"], ["Threshold and scope", "Yes", "Yes", "Yes"],
+  ["Addresses, times and number of transfers", "Yes", "Yes", "Yes"], ["The question, threshold and scope", "Yes", "Yes", "Yes"], ["Which wallet is examined, and which wallet asked", "Yes", "Yes", "Yes"],
   ["Produced amounts", "No", "Yes", "Yes"], ["Withheld amounts", "No", "Only that each is below the threshold", "Yes"],
-  ["Number of transfers meeting the rule", "Yes", "Yes", "Yes"], ["Whether the balances reconcile", "Yes", "Yes", "Yes"],
+  ["Withheld payments to one recipient, added up", "No", "Only if the total reaches the threshold", "Yes"], ["Number of transfers meeting the rule", "No", "Yes", "Yes"],
+  ["The answer to a yes or no question", "No", "Yes", "Yes"], ["Reasons for a refusal", "No, only a hash", "Yes", "Yes"], ["Whether the balances reconcile", "Yes", "Yes", "Yes"],
 ];
 export function Limits() {
   return <><Panel tone="cream"><h1>Who sees what, and what this cannot do</h1></Panel>

@@ -1,12 +1,12 @@
 /**
- * Source verification for the contracts in deployments/97.json and the Phase 2 matters. Needs no key and no wallet.
+ * Source verification for the contracts in deployments/97.json and the matters made through it. Needs no key and no wallet.
  *   node scripts/verify-source.mjs prepare  writes the standard JSON input that BscScan's upload form accepts
  *   node scripts/verify-source.mjs submit   also publishes the source to Sourcify and waits for the result
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 const mode = process.argv[2] ?? "prepare";
-const OUT = "../evidence/phase1";
+const OUT = "../evidence/phase5";
 const API = "https://sourcify.dev/server/v2";
 function input(name) {
   const artifact = JSON.parse(readFileSync(`artifacts/contracts/${name}.sol/${name}.json`, "utf8"));
@@ -17,10 +17,10 @@ function input(name) {
 }
 mkdirSync(OUT, { recursive: true });
 const d = existsSync("deployments/97.json") ? JSON.parse(readFileSync("deployments/97.json", "utf8")) : {};
-const MATTERS = "../evidence/phase2/matters-testnet.json";
+const MATTERS = "../evidence/phase5/matters-testnet.json";
 const matters = existsSync(MATTERS) ? Object.values(JSON.parse(readFileSync(MATTERS, "utf8")).matters) : [];
 const results = [];
-for (const [name, address, tx] of [["MatterFactory", d.factory, d.tx?.factory?.hash], ["Matter", d.checkMatter, d.tx?.propose?.hash], ...matters.map((m) => ["Matter", m.address, m.tx.create?.hash])]) {
+for (const [name, address, tx] of [["MatterFactory", d.factory, d.tx?.factory?.hash], ...matters.map((m) => ["Matter", m.address, m.tx.create?.hash])]) {
   const body = input(name);
   writeFileSync(`${OUT}/${name}.standard-input.json`, JSON.stringify(body.stdJsonInput));
   console.log(`${name}: ${body.contractIdentifier}, solc ${body.compilerVersion}, ${Object.keys(body.stdJsonInput.sources).length} sources`);

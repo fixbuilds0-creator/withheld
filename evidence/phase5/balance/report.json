@@ -1,0 +1,73 @@
+{
+  "verdict": "COMPLETE",
+  "findings": {
+    "schema": 2,
+    "chainId": 97,
+    "matter": "0xB3c496ECE121D1BB67c34a264fcF2DE18eEc601c",
+    "factory": "0x614605F1b126AEaACd3892D7F282A6AE9c0C8d79",
+    "terms": {
+      "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+      "holder": "0x9C734b3147e664F30171358Ad9D1ea4AdE1009c1",
+      "examiner": "0xE1D8cd74389759ddCd67d13AA65977b0A7880B0C",
+      "threshold": "10000000000",
+      "fromBlock": 151854275,
+      "deadline": 1800006125,
+      "termsHash": "0x07bc65f2bc72d6862a1611d641b736e0a0b14ed0dd681ec70f2b57c53571e8c9",
+      "ask": "balance"
+    },
+    "token": {
+      "symbol": "cUSDCMock",
+      "decimals": 6
+    },
+    "status": "Sealed",
+    "transfers": [],
+    "unmatched": [],
+    "checks": [
+      {
+        "id": "factory",
+        "title": "Created by the Withheld factory",
+        "result": "pass",
+        "detail": "The factory lists this contract as a genuine matter."
+      },
+      {
+        "id": "sealed",
+        "title": "Sealed by the holder",
+        "result": "pass",
+        "detail": "Sealed in block 151854422."
+      },
+      {
+        "id": "balance",
+        "title": "The balance came from the token",
+        "result": "pass",
+        "detail": "The contract read the wallet's balance from the token itself when the holder sealed, so the holder could not supply another figure. This question needs no list of transfers."
+      }
+    ],
+    "verdict": "COMPLETE",
+    "limitations": [
+      "Covers one known wallet and one token. It cannot reveal an undisclosed wallet.",
+      "The balance test alone does not catch omissions that cancel out. The comparison with the token's public transfer logs does.",
+      "Wrapping and unwrapping amounts are public, which can help someone infer other amounts.",
+      "Repeated matters over the same wallet can narrow a withheld amount.",
+      "Observers appointed by the token's owner may be able to decrypt amounts independently.",
+      "Relies on Zama's coprocessors and key-management network for correct computation and decryption, and on the RPC sources named in this report for the transfer logs.",
+      "Withheld payments are totalled for each recipient. Payments split between several recipients can still stay below the threshold.",
+      "A balance question covers one moment, the seal. Money can be moved in just before it and out again after.",
+      "Anyone can see which wallet was examined and which wallet asked, whatever the result.",
+      "Unaudited software on a test network. Not legal advice, and no claim about admissibility in any court."
+    ]
+  },
+  "findingsHash": "0x7c404374995424830d3b61aebaaaa545ee949762bd1dbd378f62a7fd8053fca2",
+  "run": {
+    "tool": "withheld-checker",
+    "version": "0.2.0",
+    "ranAt": "2027-01-01T09:43:13.061Z",
+    "source": "bsc-testnet-rpc.publicnode.com",
+    "ranges": [],
+    "crossCheck": {
+      "state": "not done",
+      "ranges": [],
+      "onlyInOne": []
+    }
+  },
+  "reportHash": "0x81d2dc16547c8203434c1ef35a76fe16a4ddfeb86d12bc2cbc7a1d2c75abf1f9"
+}

@@ -1,0 +1,22 @@
+{
+  "mode": "SIMULATED: local fork of chain 97",
+  "forkBlock": 151850596,
+  "ranAt": "2027-01-01T09:15:01.406Z",
+  "worstCase": "every transfer is a payment to the same address",
+  "rows": [
+    {
+      "ask": "Amounts",
+      "call": "register",
+      "size": 15,
+      "ok": true,
+      "gas": "4381917"
+    },
+    {
+      "ask": "PaidTo",
+      "call": "register",
+      "size": 15,
+      "ok": true,
+      "gas": "1581310"
+    }
+  ]
+}

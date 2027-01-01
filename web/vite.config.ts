@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
@@ -15,11 +15,11 @@ const checkerImports: Plugin = {
   },
 };
 /** GitHub Pages serves 404.html for any other address, but with a 404 status. Copies give the main pages a normal one. */
-const MATTERS = ["complete", "omission", "refusal"].map((m) => JSON.parse(readFileSync(here(`../evidence/phase2/${m}/report.json`), "utf8")).findings.matter as string);
+const MATTERS = ["phase2", "phase5"].flatMap((p) => readdirSync(here(`../evidence/${p}`)).map((m) => here(`../evidence/${p}/${m}/report.json`))).filter((f) => existsSync(f)).map((f) => JSON.parse(readFileSync(f, "utf8")).findings.matter as string);
 const staticPages: Plugin = {
   name: "static-pages", apply: "build",
   closeBundle() {
-    for (const page of ["404", "verify", "holder", "examiner", "limits", "docs", ...DOCS.map((d) => `docs/${d}`), ...MATTERS.map((m) => `verify/${m}`)]) { const to = here(`dist/${page}.html`); mkdirSync(dirname(to), { recursive: true }); copyFileSync(here("dist/index.html"), to); }
+    for (const page of ["404", "features", "why", "verify", "holder", "examiner", "limits", "docs", ...DOCS.map((d) => `docs/${d}`), ...MATTERS.map((m) => `verify/${m}`)]) { const to = here(`dist/${page}.html`); mkdirSync(dirname(to), { recursive: true }); copyFileSync(here("dist/index.html"), to); }
   },
 };
 let base = "/";

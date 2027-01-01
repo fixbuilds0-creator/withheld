@@ -3,7 +3,7 @@ import { combined } from "./evaluate.ts";
 import type { Evidence, ExaminerView, Findings, Hex, Report } from "./types.ts";
 
 export const TOOL = "withheld-checker";
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 
 /** JSON with sorted keys and no spacing, so equal content always gives equal text. */
 export function canonical(v: unknown): string {

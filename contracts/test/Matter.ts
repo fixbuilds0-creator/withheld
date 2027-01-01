@@ -1,5 +1,5 @@
 import { expect } from "chai";
-import { ethers, IN, OUT, SELF, count, grant, logsFor, produce, reconciled, revertsWith, seen, setup } from "./helpers.ts";
+import { CAP, ethers, IN, SELF, grant, items, logsFor, produce, reconciled, revertsWith, seen, setup } from "./helpers.ts";
 
 describe("Matter", () => {
   it("full production: only responsive amounts are visible, and it reconciles", async () => {
@@ -7,7 +7,7 @@ describe("Matter", () => {
     const vals: bigint[] = []; for (const r of recs) vals.push(await seen(c, r.handle, c.examiner));
     console.log(`      examiner sees ${vals.join(", ")} | register gas for ${recs.length}: ${rc.gasUsed}`);
     expect(vals).to.deep.equal([50_000n, 0n, 12_000n, 0n, 10_000n]);
-    expect(Number(await count(c))).to.equal(3);
+    expect(vals.filter((v) => v > 0n).length).to.equal(3);
     expect(await reconciled(c)).to.equal(true);
   });
   it("the examiner has no access to an original amount; a stranger has no access to a produced one", async () => {
@@ -43,21 +43,21 @@ describe("Matter", () => {
     await (await c.token.connect(c.holder).send(c.b.address, 12_000n)).wait(); const recs = (await logsFor(c)).slice(before);
     await grant(c, [opening, ...recs.map((r) => r.handle), await c.token.confidentialBalanceOf(c.holder.address)]);
     const mh = c.matter.connect(c.holder); await (await mh.accept(opening)).wait();
-    await (await mh.register(recs.map((r) => ({ amount: r.handle, direction: r.direction })))).wait(); await (await mh.seal()).wait();
-    expect(await reconciled(c)).to.equal(true); expect(Number(await count(c))).to.equal(1);
+    await (await mh.register(items(recs))).wait(); await (await mh.seal()).wait();
+    expect(await reconciled(c)).to.equal(true); expect(await seen(c, recs[0].handle, c.examiner)).to.equal(12_000n);
   });
   it("refusals are recorded; duplicates, missing grants, wrong caller and wrong status revert", async () => {
-    const c = await setup(); const recs = await logsFor(c); const mh = c.matter.connect(c.holder); const item = [{ amount: recs[0].handle, direction: IN }];
+    const c = await setup(); const recs = await logsFor(c); const mh = c.matter.connect(c.holder); const item = items(recs.slice(0, 1));
     await revertsWith(mh.register(item), c.matter, "WrongStatus"); await revertsWith(c.matter.accept(ethers.ZeroHash), c.matter, "OnlyHolder");
     await (await mh.accept(ethers.ZeroHash)).wait(); await revertsWith(mh.register(item), c.matter, "AccessNotGranted");
-    await (await mh.refuse(recs[1].handle, "privileged")).wait(); expect(await c.matter.refused(recs[1].handle)).to.equal(true);
+    await (await mh.refuse(recs[1].handle, ethers.id("salted reason"))).wait(); expect(await c.matter.refused(recs[1].handle)).to.equal(true);
     await grant(c, [recs[0].handle]); await (await mh.register(item)).wait(); await revertsWith(mh.register(item), c.matter, "AlreadyRecorded");
   });
-  it("accepts the batch cap of 20, and refuses 21 or an empty batch", async () => {
-    const c = await setup(Array.from({ length: 20 }, (_, i) => ["a", BigInt(i + 1)] as [string, bigint])); const recs = await logsFor(c); const mh = c.matter.connect(c.holder);
-    const items = recs.map((r) => ({ amount: r.handle, direction: r.direction })); expect(items.length).to.equal(21);
+  it("accepts the batch cap, and refuses one more or an empty batch", async () => {
+    const c = await setup(Array.from({ length: CAP }, (_, i) => ["a", BigInt(i + 1)] as [string, bigint])); const recs = await logsFor(c); const mh = c.matter.connect(c.holder);
+    const all = items(recs); expect(all.length).to.equal(CAP + 1); expect(await c.matter.MAX_BATCH()).to.equal(BigInt(CAP));
     await (await mh.accept(ethers.ZeroHash)).wait(); await grant(c, recs.map((r) => r.handle));
-    await revertsWith(mh.register(items), c.matter, "BadBatchSize"); await revertsWith(mh.register([]), c.matter, "BadBatchSize");
-    const rc = await (await mh.register(items.slice(0, 20))).wait(); console.log(`      gas for 20: ${rc.gasUsed}`); expect(await c.matter.registeredCount()).to.equal(20n);
+    await revertsWith(mh.register(all), c.matter, "BadBatchSize"); await revertsWith(mh.register([]), c.matter, "BadBatchSize");
+    const rc = await (await mh.register(all.slice(0, CAP))).wait(); console.log(`      gas for ${CAP}: ${rc.gasUsed}`); expect(await c.matter.registeredCount()).to.equal(BigInt(CAP));
   });
 });

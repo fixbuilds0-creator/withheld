@@ -1,9 +1,8 @@
 import { expect } from "chai";
-import { ethers, HASH, IN, OUT, T, count, grant, logsFor, now, produce, propose, reconciled, revertsWith, seen, setup, type Ctx, type Rec } from "./helpers.ts";
+import { CAP, ethers, HASH, PAID_TO, T, grant, items, logsFor, now, produce, propose, reconciled, revertsWith, seen, setup, termsOf, type Ctx } from "./helpers.ts";
 
 const [PROPOSED, OPEN, SEALED, DEFAULTED, CANCELLED] = [0n, 1n, 2n, 3n, 4n];
 const rpc = (m: string, p: unknown[] = []) => ethers.provider.send(m, p);
-const items = (recs: Rec[]) => recs.map((r) => ({ amount: r.handle, direction: r.direction }));
 const passDeadline = async (c: Ctx) => { await rpc("evm_setNextBlockTimestamp", [Number(await c.matter.deadline()) + 1]); await rpc("evm_mine"); };
 const balance = (c: Ctx) => c.token.confidentialBalanceOf(c.holder.address);
 const gas = { gasLimit: 12_000_000 };
@@ -27,17 +26,17 @@ describe("MatterFactory", () => {
   });
   it("does not recognise an identical matter deployed outside it", async () => {
     const c = await setup();
-    const fake: any = await ethers.deployContract("Matter", [c.t, c.holder.address, c.examiner.address, T, 0, (await now()) + 100, HASH]);
+    const fake: any = await ethers.deployContract("Matter", [await termsOf(c.t, c.holder.address), c.examiner.address]);
     expect(await c.factory.isMatter(await fake.getAddress())).to.equal(false);
   });
   it("rejects bad terms", async () => {
-    const c = await setup(); const f = c.factory.connect(c.examiner); const later = (await now()) + 1_000; const h = c.holder.address;
-    const bad: [string, any[]][] = [
-      ["token without code", [c.stranger.address, h, T, 0, later, HASH]], ["zero holder", [c.t, ethers.ZeroAddress, T, 0, later, HASH]],
-      ["holder is examiner", [c.t, c.examiner.address, T, 0, later, HASH]], ["zero threshold", [c.t, h, 0, 0, later, HASH]],
-      ["future start", [c.t, h, T, 10_000_000, later, HASH]], ["past deadline", [c.t, h, T, 0, (await now()) - 1, HASH]], ["no terms", [c.t, h, T, 0, later, ethers.ZeroHash]],
+    const c = await setup(); const f = c.factory.connect(c.examiner); const ok = await termsOf(c.t, c.holder.address); const X = c.a.address; const zero = ethers.ZeroAddress;
+    const bad: [string, object][] = [
+      ["token without code", { token: c.stranger.address }], ["zero holder", { holder: zero }], ["holder is examiner", { holder: c.examiner.address }], ["zero threshold", { threshold: 0 }],
+      ["future start", { fromBlock: 10_000_000 }], ["past deadline", { deadline: (await now()) - 1 }], ["no terms", { termsHash: ethers.ZeroHash }],
+      ["asks about nobody", { ask: PAID_TO }], ["asks about the holder", { ask: PAID_TO, subject: c.holder.address }], ["an address the question does not use", { subject: X }],
     ];
-    for (const [, args] of bad) await revertsWith(f.createMatter(...args), c.matter, "BadTerms");
+    for (const [, change] of bad) await revertsWith(f.createMatter({ ...ok, ...change }), c.matter, "BadTerms");
   });
 });
 
@@ -78,7 +77,7 @@ describe("Amounts and ordering", () => {
   it("applies the rule exactly at threshold - 1, threshold, threshold + 1 and zero", async () => {
     const c = await setup([["a", T - 1n], ["b", T], ["a", T + 1n], ["b", 0n]]); const recs = await logsFor(c); await produce(c, recs);
     const vals: bigint[] = []; for (const r of recs) vals.push(await seen(c, r.handle, c.examiner));
-    expect(vals).to.deep.equal([50_000n, 0n, T, T + 1n, 0n]); expect(Number(await count(c))).to.equal(3); expect(await reconciled(c)).to.equal(true);
+    expect(vals).to.deep.equal([50_000n, 0n, T, T + 1n, 0n]); expect(await reconciled(c)).to.equal(true);
   });
   it("reconciles when running totals pass the 64-bit limit", async () => {
     const c = await setup([]); const big = 2n ** 63n;
@@ -90,7 +89,7 @@ describe("Amounts and ordering", () => {
   it("two batches that together exceed one batch reconcile", async () => {
     const c = await setup(Array.from({ length: 24 }, (_, i) => ["a", BigInt(i + 1)] as [string, bigint])); const recs = await logsFor(c); const mh = c.matter.connect(c.holder);
     await (await mh.accept(ethers.ZeroHash)).wait(); await grant(c, [...recs.map((r) => r.handle), await balance(c)]);
-    await (await mh.register(items(recs.slice(0, 20)))).wait(); await (await mh.register(items(recs.slice(20)))).wait(); await (await mh.seal()).wait();
+    await (await mh.register(items(recs.slice(0, CAP)))).wait(); await (await mh.register(items(recs.slice(CAP)))).wait(); await (await mh.seal()).wait();
     expect(await c.matter.registeredCount()).to.equal(25n); expect(await reconciled(c)).to.equal(true);
   });
   it("a transfer arriving between grant and seal blocks the seal until it is registered", async () => {
@@ -120,6 +119,6 @@ describe("Amounts and ordering", () => {
   });
   it("sealing with nothing registered works, and fails to reconcile when a balance exists", async () => {
     const d = await setup(); const mh = d.matter.connect(d.holder); await (await mh.accept(ethers.ZeroHash)).wait(); await grant(d, [await balance(d)]); await (await mh.seal()).wait();
-    expect(await reconciled(d)).to.equal(false); expect(Number(await count(d))).to.equal(0);
+    expect(await reconciled(d)).to.equal(false);
   });
 });

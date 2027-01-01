@@ -2,7 +2,7 @@
 
 Withheld runs on BNB Smart Chain testnet (chain 97) and has never been deployed to mainnet (chain 56). This is what would have to happen first.
 
-Measurements were taken on 30 December 2026 and are in [evidence/phase4](../evidence/phase4/README.md).
+Gas is from the version 2 testnet run on 1 January 2027, in [evidence/phase5](../evidence/phase5/README.md). Other measurements are from 30 December 2026, in [evidence/phase4](../evidence/phase4/README.md).
 
 ## Summary
 
@@ -24,7 +24,7 @@ Measurements were taken on 30 December 2026 and are in [evidence/phase4](../evid
 The contracts are unaudited. An audit should come before any real data, because a holder's grant is permanent and a mistake could not be undone. The scope is small: two contracts, with no owner and no upgrade path. It should look hardest at:
 
 - any route by which an original amount or running total could reach someone other than the holder
-- arithmetic on encrypted 64-bit totals that wrap around
+- arithmetic on encrypted totals, including the change from 64 to 128 bits
 - the timing of the grant, the seal and transfers in the same block
 - what several matters over one wallet reveal together
 
@@ -32,27 +32,30 @@ The checker needs a review too, because the verdict depends on it.
 
 ## Gas
 
-From the complete five-transfer matter on testnet, priced at the 0.05 gwei that chain 56 reported:
+From the six-transfer `split` matter on testnet, priced at the 0.05 gwei that chain 56 reported:
 
 | | Gas | BNB |
 |---|---|---|
-| Whole matter, five transfers | 3,507,529 | 0.000175 |
-| Paid by the examiner (create) | 1,455,223 | 0.000073 |
-| Paid by the holder (accept, grant, register, seal) | 2,052,306 | 0.000103 |
-| **Each extra transfer** (grant and register) | 265,894 | 0.000013 |
+| Whole matter, six transfers | 4,620,593 | 0.000231 |
+| Paid by the examiner (create, add up split payments) | 2,102,286 | 0.000105 |
+| Paid by the holder (accept, grant, register, seal) | 2,518,307 | 0.000126 |
+| **Each extra transfer** (grant and register) | 310,590 | 0.000016 |
+| Whole matter, question about one address | 3,304,519 | 0.000165 |
+| Whole matter, balance question | 2,170,046 | 0.000109 |
 
-`register` alone averaged about 293,000 gas for each of the five, because that average includes the fixed cost of the call. These are testnet gas figures. Mainnet gas use should be close, but has not been measured.
+The figure for an extra transfer is the difference between the `split` matter (six transfers) and the `omission` matter (five). `register` alone averaged about 318,000 gas for each of the six, because that average includes the fixed cost of the call. These are testnet gas figures. Mainnet gas use should be close, but has not been measured.
 
-A wallet with 1,000 transfers in scope would need at least 50 `register` calls. The app works through them in order, but nobody has run a matter that large.
+A wallet with 1,000 transfers in scope would need at least 67 `register` calls. The app works through them in order, but nobody has run a matter that large.
 
 ## Zama fees
 
 Zama [charges for](https://docs.zama.org/protocol/zama-protocol-litepaper) checking new encrypted inputs and for decryption, not for computing on ciphertext. Withheld creates no new encrypted inputs. It uses amounts already on chain. That leaves decryption:
 
-- one for each registered transfer, when the examiner opens the results
-- two for the public result, each time someone checks a matter
+- one for each registered transfer, when the examiner opens the results, or one for the answer to a yes or no question
+- one for each split total the examiner opens
+- one for the public result, each time someone checks a matter
 
-The litepaper lists $0.001 to $0.10 per decryption. At those rates, opening five transfers and one public check would cost $0.007 to $0.70. The rates may differ on BNB Smart Chain, so confirm them before launch. The signed public result could be stored so that repeat checks do not ask for it again.
+The litepaper lists $0.001 to $0.10 per decryption. At those rates, opening five transfers and one public check would cost $0.006 to $0.60. The rates may differ on BNB Smart Chain, so confirm them before launch. The signed public result could be stored so that repeat checks do not ask for it again.
 
 ## RPC and logs
 

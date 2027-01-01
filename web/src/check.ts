@@ -1,7 +1,7 @@
-import { DEFAULT_RPC, DEPLOYMENTS, SECOND_RPC, clientFor, collect, evaluate, hostOf, relayerDecrypt, rpcSource, type Evidence, type Findings, type Hex } from "@checker";
+import { DEFAULT_RPC, DEPLOYMENTS, SECOND_RPC, clientFor, collect, evaluate, hostOf, relayerDecrypt, rpcSource, transfersOf, type Evidence, type Findings, type Hex } from "@checker";
 
 export const CHAIN_ID = 97;
-export const FACTORY = DEPLOYMENTS[CHAIN_ID]!.factory;
+export const { factory: FACTORY, version1: VERSION1 } = DEPLOYMENTS[CHAIN_ID]!;
 /** Development only: VITE_FORK_RPC points at a local fork. Production builds drop this branch. */
 export const FORK: string | undefined = import.meta.env.DEV ? import.meta.env.VITE_FORK_RPC : undefined;
 export const RPC = FORK ?? DEFAULT_RPC;
@@ -15,6 +15,9 @@ export interface Checked { ev: Evidence; findings: Findings; ranAt: string }
 export async function check(matter: Hex, o: { full: boolean; onProgress?: (t: string) => void }): Promise<Checked> {
   const chain = await main.chainId();
   if (chain !== CHAIN_ID) throw new Error(`The log source is on chain ${chain}, not ${CHAIN_ID}.`);
-  const ev = await collect({ matter, factory: FACTORY, source: main, second: o.full ? second : undefined, decrypt: relayerDecrypt(client), onProgress: o.onProgress });
+  const ev = await collect({ matter, factory: FACTORY, version1: VERSION1, source: main, second: o.full ? second : undefined, decrypt: relayerDecrypt(client), onProgress: o.onProgress });
   return { ev, findings: evaluate(ev), ranAt: new Date().toISOString() };
 }
+/** What a matter recorded, without asking for its public result. */
+export const evidence = (matter: Hex) => collect({ matter, factory: FACTORY, version1: VERSION1, source: main, decrypt: async () => { throw new Error("Not needed."); } });
+export const walletTransfers = async (token: Hex, holder: Hex, from: number) => transfersOf({ source: main, token, holder, from, to: await main.blockNumber() });

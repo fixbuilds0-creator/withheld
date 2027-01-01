@@ -1,0 +1,24 @@
+{
+  "mode": "SIMULATED: local fork of chain 97",
+  "forkBlock": 151850596,
+  "ranAt": "2027-01-01T09:15:09.683Z",
+  "worstCase": "every transfer is a payment to the same address",
+  "rows": [
+    {
+      "ask": "Amounts",
+      "call": "register",
+      "size": 20,
+      "ok": false,
+      "data": "0xfc344870",
+      "error": "VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xfc344870)"
+    },
+    {
+      "ask": "PaidTo",
+      "call": "register",
+      "size": 20,
+      "ok": false,
+      "data": "0xfc344870",
+      "error": "VM Exception while processing transaction: reverted with an unrecognized custom error (return data: 0xfc344870)"
+    }
+  ]
+}

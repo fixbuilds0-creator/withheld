@@ -12,7 +12,8 @@ export function plain(e: unknown): string {
   if (has(/WrongStatus/)) return "The matter has moved to another stage. The page has been refreshed.";
   if (has(/OnlyHolder|OnlyExaminer/)) return "The connected wallet does not have this role in the matter.";
   if (has(/DeadlineNotPassed/)) return "The deadline has not passed yet.";
-  if (has(/BadTerms/)) return "The contract refused these terms. Check that the holder is not you, the start block has passed and the deadline is in the future.";
+  if (has(/NothingToTotal/)) return "This total was already worked out, or there is nothing withheld to total. Refresh the page.";
+  if (has(/BadTerms/)) return "The contract refused these terms. Check that the holder is not you, the address you ask about is not the holder, the start block has passed and the deadline is in the future.";
   if (has(/NotEntitled|not (allowed|authorized|entitled)/i)) return "This wallet has no right to open one of these amounts.";
   if (has(/SigningFailed/)) return "Your wallet could not sign the request. Check that it is unlocked and supports typed-data signatures, then try again.";
   if (has(/Relayer|relayer|Gateway|PermitCheckUnavailable|DecryptionFailed|NoCiphertext/)) return "Zama's decryption service did not answer. Wait a moment and try again.";

@@ -1,5 +1,7 @@
 # Phase 2 evidence
 
+> This is the record for version 1 of the contracts. Version 2 is in [phase5](../phase5/README.md). The version 1 source and the scripts used here (`contracts/scripts/deploy.ts` and `matters.ts`) are in the repository at commit `8771254`.
+
 Status on 30 December 2026: **three matters completed on chain 97. The checker gave the expected verdict for each, and repeat runs gave the same findings hash.** All amounts are synthetic.
 
 The three matters cover the same five transfers, from the Phase 0 worked example. Only the holder's production differs.

@@ -1,0 +1,20 @@
+{
+  "note": "Synthetic data. What a real examiner opens is for the examiner only.",
+  "matter": "0x0D51594B89e8De872a382f07607c15cA5FD9F1CF",
+  "amounts": {
+    "0x521fe0e35d2aeca18e6edb615dd68ea9ecd4b9d6f0ff00000000000000610500": "60000000000",
+    "0x9b044843221970bf677968b1340cd87e4e0cf7c231ff00000000000000610500": "0",
+    "0xa3f2143c74040d40cb46afa01c4936406d0bc18997ff00000000000000610500": "0",
+    "0x13efee50faf6f4b5b5678d512b8d0c4057a20026ffff00000000000000610500": "0",
+    "0xf923acb6ce2b0f5927db13d7313399f3d4f8a9d244ff00000000000000610500": "0"
+  },
+  "totals": {
+    "0x370298618eD4d21a6b0957B7706A8D8A93FC6B90": "28400000000"
+  },
+  "reasons": {
+    "0xa97f21174f6d3608f399b335bfc4ed9dc422565427ff00000000000000610500": {
+      "text": "Synthetic example: claimed as privileged",
+      "salt": "0x2d6da6840abf4b4a50e8818e6bd46f37a7307dcf18c850280ec9bfc8b5c6efbc"
+    }
+  }
+}

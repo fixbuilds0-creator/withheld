@@ -1,0 +1,280 @@
+{
+  "mode": "SIMULATED: local fork of chain 97",
+  "chainId": 97,
+  "tx": {
+    "mint": {
+      "hash": "0x0e82ffcbd9f89bd1f672c176b33e87bc88213ddb03d35b283b7215892119ca04",
+      "block": 151851438,
+      "gas": "52587"
+    },
+    "approve": {
+      "hash": "0x499e6d88860c4106d055941b0d8b4242d3d37831258dc4fb8158a19d398b4102",
+      "block": 151851439,
+      "gas": "46904"
+    },
+    "in": {
+      "hash": "0x88c1a645aacc2f298d9f8b4babcdf466a888e46c2e6439ab04c54a4451ca5459",
+      "block": 151851440,
+      "gas": "374973"
+    },
+    "out1": {
+      "hash": "0x521e72bbc50100376847c414ab2f35e1c099f580e9d65023dc64b42719ed5712",
+      "block": 151851441,
+      "gas": "561276"
+    },
+    "out2": {
+      "hash": "0x2c2dfb059dba84619012bd5ffca172e693b23ee4c83477c7d9eb7a08e1b85b8d",
+      "block": 151851442,
+      "gas": "586686"
+    },
+    "out3": {
+      "hash": "0x1eb38a2b993f043b188b352b22bf63aef768b30802affdca3fbd298e1ea05b8b",
+      "block": 151851443,
+      "gas": "561288"
+    },
+    "out4": {
+      "hash": "0x2c16175c869d428194c633d994a7c6fc5c50a7d25d1209158b9bb8c8df1d8ccf",
+      "block": 151851444,
+      "gas": "561288"
+    },
+    "out5": {
+      "hash": "0xda15465e34a1be4d53dc9e043590afbecc549a8e21832f791ea03e5a3b23b3b0",
+      "block": 151851445,
+      "gas": "561288"
+    }
+  },
+  "matters": {
+    "split": {
+      "expected": "COMPLETE",
+      "terms": "SYNTHETIC TERMS - TEST DATA ONLY\nTransfers of 10,000 or more are produced. Smaller payments to one recipient are totalled, and the total is produced if it reaches 10,000.\n",
+      "tx": {
+        "create": {
+          "hash": "0x4d81616ad52ea783e3e0ef4b3cf572ba655f91199e3ce85877af84e39e09da3a",
+          "block": 151851446,
+          "gas": "1881756"
+        },
+        "grant": {
+          "hash": "0x5e8186cc51c424b9cca35eda404c8c27adb1cb8ccbeea69374aa97d5441a325f",
+          "block": 151851447,
+          "gas": "248939"
+        },
+        "accept": {
+          "hash": "0xf309d2e04edd5ef0a9d0c7aaa5b4221308289f245bc64d0e147965bc591e8141",
+          "block": 151851448,
+          "gas": "47489"
+        },
+        "register": {
+          "hash": "0xfc3488d620b170211022f26f89abea0b54d8decf30a77da5900fd896f35d9b65",
+          "block": 151851449,
+          "gas": "1905082"
+        },
+        "seal": {
+          "hash": "0x6458a50faa1d961c7720f179a0b240668d7c10ccb01d741ea0d4c085bfe49795",
+          "block": 151851450,
+          "gas": "242457"
+        },
+        "total": {
+          "hash": "0x27e7c35fb3f39a73a6f7c8fbb1b10007e5b9ce1315f0b98192474f3b5fea5e4d",
+          "block": 151851451,
+          "gas": "220530"
+        }
+      },
+      "address": "0xb328Cb735bbC96bf706898AB62D7Cd99703f96e9",
+      "verdict": "UNVERIFIED",
+      "notPassed": "reconciled:unverified",
+      "findingsHash": "0x0aebd9fc051fba150adbace60fd90fc9fa6b991361f18f4b05871ffc669b9a41"
+    },
+    "omission": {
+      "expected": "INCOMPLETE",
+      "terms": "SYNTHETIC TERMS - TEST DATA ONLY\nTransfers of 10,000 or more are produced. Smaller payments to one recipient are totalled, and the total is produced if it reaches 10,000.\n",
+      "tx": {
+        "create": {
+          "hash": "0xb87a4ec4432aced681a5eb88d9d47090c48edf00c323a848bbe2a57a93455b13",
+          "block": 151851452,
+          "gas": "1847556"
+        },
+        "grant": {
+          "hash": "0x34e8f1c5393fb3413e0b0d28b2267ee65d4b66eadea0b7e1b0898add8bc8eb7f",
+          "block": 151851453,
+          "gas": "217822"
+        },
+        "accept": {
+          "hash": "0x47c1291bc3857229d0789a9c6d7bc6ee31d79297efede5dec4a3c005af404798",
+          "block": 151851454,
+          "gas": "47489"
+        },
+        "register": {
+          "hash": "0x16fac4b6c87add93aba73664e8d949e645003b27b3a227fd905bfa4b39577d13",
+          "block": 151851455,
+          "gas": "1625574"
+        },
+        "seal": {
+          "hash": "0x17ce7a148a5a44aa9515904b063577572506132022b2d0d614cc3df74b04df95",
+          "block": 151851456,
+          "gas": "242457"
+        },
+        "total": {
+          "hash": "0xe99d8bd7007159f1016fca4029b6c9a46cebaa6595687ec29eb12be46328e11f",
+          "block": 151851457,
+          "gas": "220530"
+        }
+      },
+      "address": "0x7dd473A9823389326942672e5E177482C378b61F",
+      "verdict": "INCOMPLETE",
+      "notPassed": "missing:fail,reconciled:unverified",
+      "findingsHash": "0xe6f56b68966886855415fddcc3521a880e76e59148145fa182fb1945dce09f47"
+    },
+    "refusal": {
+      "expected": "INCOMPLETE",
+      "terms": "SYNTHETIC TERMS - TEST DATA ONLY\nTransfers of 10,000 or more are produced. Smaller payments to one recipient are totalled, and the total is produced if it reaches 10,000.\n",
+      "tx": {
+        "create": {
+          "hash": "0x4775e627932c2b5aa43b2d896e6fa7e890a57a1e699f3b2e96f2aadfa9cb4aff",
+          "block": 151851458,
+          "gas": "1847556"
+        },
+        "grant": {
+          "hash": "0x8bb266078e6a1ee72e18f4a2800ee57c9351fa578a52efceded1bff852e58e80",
+          "block": 151851459,
+          "gas": "217834"
+        },
+        "accept": {
+          "hash": "0x52c710729c8ba40e1ed2e92adefbe98c3d1ca0c27b8e674ca52ac133b125fa9d",
+          "block": 151851460,
+          "gas": "47489"
+        },
+        "register": {
+          "hash": "0xb0aca0b35dbae6e8b5a4cb52c166f994a652debca38e77e4a93f1321c7a12c3a",
+          "block": 151851461,
+          "gas": "1594495"
+        },
+        "refuse": {
+          "hash": "0x8130079878fa0efb4bf54feab3d8fb821c0f2f281a4615f764e6d0a1c44c6aba",
+          "block": 151851462,
+          "gas": "50573"
+        },
+        "seal": {
+          "hash": "0x258ac7570d303dd3f60a21f1e56d6835b41d53978a58c3b312c139a02713fa80",
+          "block": 151851463,
+          "gas": "242457"
+        },
+        "total": {
+          "hash": "0x808a1bbe976904cc0da2860216ca66732de00e4f9d1fd92896bb4adfb7726b3a",
+          "block": 151851464,
+          "gas": "220530"
+        }
+      },
+      "address": "0x437E7e2Ea55f811D378EECB731cecA8f3B416Dd4",
+      "verdict": "INCOMPLETE",
+      "notPassed": "refusals:fail,reconciled:unverified",
+      "findingsHash": "0xe0f676043690d3eb59adf21779dbc333b3e85863d9d00cea2271c045eac5e6cc"
+    },
+    "paid-to": {
+      "expected": "COMPLETE",
+      "terms": "SYNTHETIC TERMS - TEST DATA ONLY\nDid payments to supplier C add up to 25,000 or more? Yes or no.\n",
+      "tx": {
+        "create": {
+          "hash": "0x51705f94c91a44c7e08393ab02fb0377c9ff83d4f1931f7cdf02fded2e986579",
+          "block": 151851465,
+          "gas": "1847796"
+        },
+        "grant": {
+          "hash": "0x9a3322b6ef07e24fe9a6b029231559e091727e55a2b3a6b61db286b780995245",
+          "block": 151851466,
+          "gas": "248939"
+        },
+        "accept": {
+          "hash": "0x35569cb5486d9f406b4f05c6e25b98832c362bde5878f252228f937924e42b5d",
+          "block": 151851467,
+          "gas": "47489"
+        },
+        "register": {
+          "hash": "0xe8e1b143c55221bdf6f208c13a338f65d194aeff34b54c521de8cfb4d6b04820",
+          "block": 151851468,
+          "gas": "719538"
+        },
+        "seal": {
+          "hash": "0xa4d116e574630320abb56ad711596e24e5bf0d604b14ad0eff11865cb63bbeb5",
+          "block": 151851469,
+          "gas": "366513"
+        }
+      },
+      "address": "0xD03973b88f307BDbf36eE3f228235701f3a21E54",
+      "verdict": "UNVERIFIED",
+      "notPassed": "reconciled:unverified",
+      "findingsHash": "0xa0108acaa5185f0af8d2418f5c468091a166ffea5a0164cda6e57de03faa5280"
+    },
+    "paid-out": {
+      "expected": "COMPLETE",
+      "terms": "SYNTHETIC TERMS - TEST DATA ONLY\nDid everything paid out add up to 50,000 or more? Yes or no.\n",
+      "tx": {
+        "create": {
+          "hash": "0x1f2364d865001b34194fb9013fc3156727e59b981c070766724db40ffa5cd24a",
+          "block": 151851470,
+          "gas": "1847568"
+        },
+        "grant": {
+          "hash": "0x2de516d72e4bc4481a79af63c5c20103c754e268661f370a88fed726c01ef1da",
+          "block": 151851471,
+          "gas": "248939"
+        },
+        "accept": {
+          "hash": "0x679e3889e2531b7009db3cb57f2f7541554cc2e2ad96c8b53591658760b884fc",
+          "block": 151851472,
+          "gas": "47489"
+        },
+        "register": {
+          "hash": "0xc17e4a6d0ee5e3ded09a696f828ccfef3930343c01415bc6f2f6a3603ecb3d2f",
+          "block": 151851473,
+          "gas": "785167"
+        },
+        "seal": {
+          "hash": "0x329879de322fc342612cabd0ac42f16a9f75e634b7f92c0cedc2890d5f74845a",
+          "block": 151851474,
+          "gas": "366513"
+        }
+      },
+      "address": "0x2cEb03Be6e80DD1916013431C6447dcf23fb4f9A",
+      "verdict": "UNVERIFIED",
+      "notPassed": "reconciled:unverified",
+      "findingsHash": "0x5aee919310628b1dcf319bf0de3a6ffd94ace1b5e15748c4849c7f53e6ca734f"
+    },
+    "balance": {
+      "expected": "COMPLETE",
+      "terms": "SYNTHETIC TERMS - TEST DATA ONLY\nDoes the wallet hold 10,000 or more when this is sealed? Yes or no.\n",
+      "tx": {
+        "create": {
+          "hash": "0x7a8973481106b7b26bf50af9b41ead4101bec412a40f94a055f39fc41cd2fc7a",
+          "block": 151851475,
+          "gas": "1847568"
+        },
+        "grant": {
+          "hash": "0x48962307e858370ba31ff87f5a96da314d0872c971eb2e421f783f13feae28e8",
+          "block": 151851476,
+          "gas": "62260"
+        },
+        "accept": {
+          "hash": "0x7b67ea177a11637f82586d458beb3cc1443e3f15103a4c7b2f8531c71c6e04fe",
+          "block": 151851477,
+          "gas": "47489"
+        },
+        "seal": {
+          "hash": "0x87bd48ab7cfebf412bc696aad3e535f31596ef79780ad962613abe65779c4c23",
+          "block": 151851478,
+          "gas": "212729"
+        }
+      },
+      "address": "0xB04d709ac1CACf0F4EfE6B6240e06538Af08EB43",
+      "verdict": "COMPLETE",
+      "notPassed": "",
+      "findingsHash": "0xe660318d8c7ff9c48e179f34ed6ee8dbef4480db932774da5cb9542cbcdfa2c6"
+    }
+  },
+  "factory": "0x6670D1493Fdc41Cfd8b5b902DBB587224f41b8be",
+  "gas": {
+    "examiner": "14251171",
+    "holder": "13189512"
+  },
+  "ranAt": "2027-01-01T09:22:54.219Z",
+  "result": "Rehearsal passed. The balance test and decryption were NOT tested."
+}

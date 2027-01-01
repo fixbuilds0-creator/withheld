@@ -7,6 +7,13 @@
 - **It proves amounts and completeness, not meaning.** It does not say who controls a counterparty address or what a payment was for.
 - **Not for shielded pools.** The method depends on a public list of transfers. Where the list itself is hidden, it does not carry over directly.
 
+## Questions and split payments
+
+- **Payments split between several recipients can still pass.** Withheld payments are added up for each recipient address. Someone who pays one person through several addresses can stay below the threshold at each.
+- **A balance question covers one moment.** Money can be moved in just before the seal and out again after. The examiner sees the yes or no, and the public logs show that transfers took place.
+- **The answer is only as good as the record.** If a payment was left out, "no" may be wrong. The checker tells the examiner not to rely on the answer unless every check passed.
+- **The contract trusts the recipient the holder names.** It cannot read the logs. The checker compares each named recipient with the log and fails the matter if they differ.
+
 ## The balance check is not enough by itself
 
 The contract cannot read event logs. If a holder leaves out one payment in and one payment out of the same size, the balances still reconcile and the contract is satisfied.
@@ -28,7 +35,9 @@ it("omissions that cancel out DO reconcile, but the log comparison still names t
 ## Confidentiality
 
 - A holder's grant to a matter is permanent, even if the matter is never sealed. Only grant access to a matter that `MatterFactory.isMatter` recognises. The app checks this first.
-- Repeated matters over the same wallet can narrow a withheld amount, including where examiners collude. The app warns the holder when earlier matters exist.
+- Repeated matters over the same wallet can narrow a withheld amount, including where examiners collude. The app shows the holder what could be worked out, counting earlier matters, before they accept.
+- Anyone can see which wallet was examined and which wallet asked.
+- Reasons for a refusal travel in a link from the holder. If it is lost, only the hash remains.
 - Wrapping and unwrapping amounts are public, which can help someone infer other amounts.
 - Observers appointed by the token's owner may be able to decrypt amounts independently of Withheld.
 
